@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pustaka Asep Jamhur — Generator Perangkat Ajar SD Pembelajaran Mendalam</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <style>
     @media print {
       .no-print { display: none !important; }
@@ -23,70 +20,34 @@
   </style>
 </head>
 <body class="bg-[#F8FAFC] text-slate-900">
-  <div id="root"></div>
+  <div id="app"></div>
 
-  <script type="text/babel">
-    const { useState, useEffect, useMemo } = React;
-
-    // Ikon SVG Ringan (Pengganti Lucide agar 100% Jalan Tanpa NPM di GitHub Pages)
-    const IconSvg = ({ name, className = "w-4 h-4" }) => {
-      const icons = {
-        home: <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />,
-        book: <><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></>,
-        file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></>,
-        list: <><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></>,
-        award: <><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></>,
-        check: <><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></>,
-        pen: <><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></>,
-        cal: <><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>,
-        menu: <><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></>,
-        x: <><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>,
-        printer: <><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></>,
-        copy: <><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></>,
-        download: <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></>,
-        school: <><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></>,
-        shield: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></>
-      };
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-          {icons[name] || icons.book}
-        </svg>
-      );
-    };
-
+  <script>
     // ========================================================================
-    // 1. DATABASE KURIKULUM SD REVISI SIBI TERBARU + MULOK SUNDA & KKA
+    // 1. DATA KURIKULUM SD REVISI SIBI TERBARU + MULOK SUNDA & KKA
     // ========================================================================
-    const DEFAULT_SCHOOL_PROFILE = {
+    const DEFAULT_SCHOOL = {
       namaSekolah: 'SDN Cijember',
-      npsn: '20201234',
       kecamatan: 'Sukanagara / Cijember',
       kabupaten: 'Cianjur, Jawa Barat',
-      alamat: 'Desa Cijember, Kec. Sukanagara, Kab. Cianjur, Jawa Barat',
       namaKepalaSekolah: '',
       nipKepalaSekolah: '',
       tempatTandaTangan: 'Cijember',
       tanggalPengesahan: '13 Juli 2026',
       tahunAjaran: '2026/2027',
-      konteksLokalDefault:
-        'Lingkungan pedesaan SDN Cijember, Jawa Barat (alam pertanian, perkebunan, aliran sungai jernih, serta budaya gotong royong dan silih asah silih asih silih asuh) dengan gaya belajar siswa yang aktif bereksplorasi langsung di alam.'
+      konteksLokalDefault: 'Lingkungan pedesaan SDN Cijember, Jawa Barat (alam pertanian, perkebunan, aliran sungai jernih, serta budaya gotong royong dan silih asah silih asih silih asuh) dengan gaya belajar siswa yang aktif bereksplorasi langsung di alam.'
     };
 
     const DEFAULT_TEACHERS = [
-      { id: 't1', kelas: 1, fase: 'A', namaGuru: '', nip: '' },
-      { id: 't2', kelas: 2, fase: 'A', namaGuru: '', nip: '' },
-      { id: 't3', kelas: 3, fase: 'B', namaGuru: '', nip: '' },
-      { id: 't4', kelas: 4, fase: 'B', namaGuru: '', nip: '' },
-      { id: 't5', kelas: 5, fase: 'C', namaGuru: '', nip: '' },
-      { id: 't6', kelas: 6, fase: 'C', namaGuru: '', nip: '' }
+      { kelas: 1, fase: 'A', namaGuru: '', nip: '' },
+      { kelas: 2, fase: 'A', namaGuru: '', nip: '' },
+      { kelas: 3, fase: 'B', namaGuru: '', nip: '' },
+      { kelas: 4, fase: 'B', namaGuru: '', nip: '' },
+      { kelas: 5, fase: 'C', namaGuru: '', nip: '' },
+      { kelas: 6, fase: 'C', namaGuru: '', nip: '' }
     ];
 
-    const KALDIK_JABAR = {
-      1: { label: 'Semester 1 (Ganjil) — Kaldik Disdik Jawa Barat', awalMasuk: 'Senin, 13 Juli 2026', tglPengesahanDefault: '13 Juli 2026' },
-      2: { label: 'Semester 2 (Genap) — Kaldik Disdik Jawa Barat', awalMasuk: 'Senin, 11 Januari 2027', tglPengesahanDefault: '11 Januari 2027' }
-    };
-
-    const DEFAULT_JADWAL_PELAJARAN = {
+    const DEFAULT_JADWAL = {
       bahasa_indonesia: { totalJp: 6, hari1: 'Senin', jam1: '07.30 – 09.15', jp1: 3, hari2: 'Kamis', jam2: '07.30 – 09.15', jp2: 3 },
       ipas: { totalJp: 5, hari1: 'Selasa', jam1: '07.30 – 09.15', jp1: 3, hari2: 'Jumat', jam2: '07.30 – 08.40', jp2: 2 },
       matematika: { totalJp: 5, hari1: 'Rabu', jam1: '07.30 – 09.15', jp1: 3, hari2: 'Sabtu', jam2: '07.30 – 08.40', jp2: 2 },
@@ -97,1365 +58,932 @@
       mulok_kka: { totalJp: 2, hari1: 'Jumat', jam1: '09.00 – 10.10', jp1: 2, hari2: '-', jam2: '-', jp2: 0 }
     };
 
-    const CURRICULUM_DATA = {
+    const CURRICULUM = {
       bahasa_indonesia: {
-        id: 'bahasa_indonesia',
-        namaMapel: 'Bahasa Indonesia',
+        id: 'bahasa_indonesia', namaMapel: 'Bahasa Indonesia', jpIntraMinggu: 6,
         bukuReferensi: 'Buku Siswa Bahasa Indonesia SD/MI Edisi Revisi Terbaru — SIBI Kemendikbudristek',
-        jpIntraMinggu: 6,
-        jpKoMinggu: 1,
-        cpRingkas: {
-          A: 'Peserta didik mampu bersikap menjadi penyimak yang baik, membaca dan memirsa teks sederhana dengan fasih, berbicara santun, serta menulis permulaan dengan struktur kalimat yang benar.',
-          B: 'Peserta didik memiliki kemampuan berbahasa untuk berkomunikasi dan bernalar sesuai tujuan kepada teman sebaya dan orang dewasa tentang hal-hal menarik di lingkungan sekitarnya.',
-          C: 'Peserta didik mampu menganalisis informasi dari berbagai tipe teks fiksi dan nonfiksi, menyampaikan gagasan kritis secara lisan maupun tulisan, serta memproduksi teks kreatif.'
+        cp: {
+          A: 'Peserta didik mampu menyimak dengan baik, membaca dan memirsa teks sederhana dengan fasih, berbicara santun, serta menulis permulaan dengan struktur kalimat benar.',
+          B: 'Peserta didik memiliki kemampuan berbahasa untuk berkomunikasi dan bernalar sesuai tujuan tentang hal-hal menarik di lingkungan sekitarnya.',
+          C: 'Peserta didik mampu menganalisis informasi dari teks fiksi & nonfiksi, menyampaikan gagasan kritis secara lisan/tulisan, serta memproduksi teks kreatif.'
         },
-        babPerKelas: {
-          1: {
-            1: [
-              { id: 'bi-1-1', judul: 'Bab 1: Bunyi Apa?', topik: 'Mengenal Huruf, Bunyi Benda, dan Suku Kata ba-bi-bu-be-bo', jp: 27 },
-              { id: 'bi-1-2', judul: 'Bab 2: Ayo Bermain!', topik: 'Aturan Bermain Bersama dan Kalimat Tanya', jp: 27 },
-              { id: 'bi-1-3', judul: 'Bab 3: Awas Kuman!', topik: 'Kebersihan Diri dan Suku Kata ka-ki-ku-ke-ko', jp: 27 },
-              { id: 'bi-1-4', judul: 'Bab 4: Aku Bisa!', topik: 'Gerakan Tubuh dan Suku Kata la-li-lu-le-lo', jp: 27 }
-            ],
-            2: [
-              { id: 'bi-1-5', judul: 'Bab 5: Teman Baru', topik: 'Sikap Ramah, Empati, dan Suku Kata ma-mi-mu-me-mo', jp: 27 },
-              { id: 'bi-1-6', judul: 'Bab 6: Berbeda Itu Tak Apa', topik: 'Keragaman Fisik & Kebiasaan', jp: 27 },
-              { id: 'bi-1-7', judul: 'Bab 7: Aku Ingin', topik: 'Kebutuhan vs Keinginan dan Menabung', jp: 27 },
-              { id: 'bi-1-8', judul: 'Bab 8: Di Sekitar Rumah', topik: 'Letak Benda, Denah Rumah, dan Profesi Lingkungan', jp: 27 }
-            ]
-          },
-          2: {
-            1: [
-              { id: 'bi-2-1', judul: 'Bab 1: Mengenal Perasaan', topik: 'Ekspresi Perasaan, Tanda Titik & Huruf Kapital', jp: 27 },
-              { id: 'bi-2-2', judul: 'Bab 2: Menjaga Kesehatan', topik: 'Kesehatan Mata, Olahraga, dan Kalimat SPO', jp: 27 },
-              { id: 'bi-2-3', judul: 'Bab 3: Berhati-hati di Mana Saja', topik: 'Keselamatan Jalan Raya dan Imbuhan di-', jp: 27 },
-              { id: 'bi-2-4', judul: 'Bab 4: Keluargaku Unik', topik: 'Keberagaman Budaya Keluarga dan Kalimat Aktif/Pasif', jp: 27 }
-            ],
-            2: [
-              { id: 'bi-2-5', judul: 'Bab 5: Berteman dalam Keragaman', topik: 'Fabel, Tanda Koma, dan Kata Benda/Kata Sifat', jp: 27 },
-              { id: 'bi-2-6', judul: 'Bab 6: Bijak Memakai Uang', topik: 'Pekerjaan, Cara Mendapatkan Uang, dan Pantun', jp: 27 },
-              { id: 'bi-2-7', judul: 'Bab 7: Sayang Lingkungan', topik: 'Hemat Air & Listrik, Memilah Sampah, dan Imbuhan ber-', jp: 27 },
-              { id: 'bi-2-8', judul: 'Bab 8: Hobi yang Jadi Prestasi', topik: 'Teks Prosedur Sederhana & Pengembangan Bakat', jp: 27 }
-            ]
-          },
-          3: {
-            1: [
-              { id: 'bi-3-1', judul: 'Bab 1: Ayo, Main!', topik: 'Permainan Tradisional, Ide Pokok Bacaan, dan Tanda Baca', jp: 27 },
-              { id: 'bi-3-2', judul: 'Bab 2: Kawan Seiring', topik: 'Kerja Sama Teman, Kalimat Tunggal, dan Sinonim/Antonim', jp: 27 },
-              { id: 'bi-3-3', judul: 'Bab 3: Pengobar Semangat', topik: 'Pantang Menyerah, Majas Hiperbola, dan Teks Narasi', jp: 27 },
-              { id: 'bi-3-4', judul: 'Bab 4: Senyum di Sekitarku', topik: 'Berbagai Profesi Masyarakat dan Kalimat Aktif/Pasif', jp: 27 }
-            ],
-            2: [
-              { id: 'bi-3-5', judul: 'Bab 5: Bola-Bola Cokelat', topik: 'Kewirausahaan Anak, Poster Promosi, dan Wawancara', jp: 27 },
-              { id: 'bi-3-6', judul: 'Bab 6: Tersesat', topik: 'Petunjuk Arah, Pengumuman, dan Kalimat Anjuran/Larangan', jp: 27 },
-              { id: 'bi-3-7', judul: 'Bab 7: Aku dan Si Merah', topik: 'Merawat Hewan & Tumbuhan, Informasi Ensiklopedia', jp: 27 },
-              { id: 'bi-3-8', judul: 'Bab 8: Sahabat dari Seberang', topik: 'Komunikasi Daring Aman dan Surat Pribadi', jp: 27 }
-            ]
-          },
-          4: {
-            1: [
-              { id: 'bi-4-1', judul: 'Bab 1: Sudah Besar', topik: 'Kalimat Transitif & Intransitif, Mencari Arti Kata di Kamus', jp: 27 },
-              { id: 'bi-4-2', judul: 'Bab 2: Di Bawah Atap', topik: 'Awalan me-, Kata Dasar Luluh (KPTS), Kalimat Majemuk Setara', jp: 27 },
-              { id: 'bi-4-3', judul: 'Bab 3: Lihat Sekitar', topik: 'Teks Argumentasi, Awalan ber-, Denah & Rambu Lalu Lintas', jp: 27 },
-              { id: 'bi-4-4', judul: 'Bab 4: Meliuk dan Menerjang', topik: 'Ide Pokok & Pendukung, Wawancara, Majas Personifikasi', jp: 27 }
-            ],
-            2: [
-              { id: 'bi-4-5', judul: 'Bab 5: Bertukar dan Membayar', topik: 'Teks Prosedur, Penulisan Nilai Uang, Literasi Finansial', jp: 27 },
-              { id: 'bi-4-6', judul: 'Bab 6: Satu Titik', topik: 'Teks Deskripsi Keindahan Alam Indonesia & Puisi', jp: 27 },
-              { id: 'bi-4-7', judul: 'Bab 7: Asal-Usul', topik: 'Rima Lagu Anak, Konjungsi Antarkalimat, Narasi Sejarah', jp: 27 },
-              { id: 'bi-4-8', judul: 'Bab 8: Sehatlah Ragaku', topik: 'Teks Eksplanasi Kesehatan, Fakta vs Opini, Paragraf Campuran', jp: 27 }
-            ]
-          },
-          5: {
-            1: [
-              { id: 'bi-5-1', judul: 'Bab 1: Aku yang Unik', topik: 'Kata Sifat, Sinonim & Antonim, Imbuhan pe-, Teks Deskripsi Diri', jp: 27 },
-              { id: 'bi-5-2', judul: 'Bab 2: Buku Jendela Dunia', topik: 'Unsur Intrinsik Cerita, Majas, Kalimat Langsung & Tidak Langsung', jp: 27 },
-              { id: 'bi-5-3', judul: 'Bab 3: Ekspresi Diri Melalui Hobi', topik: 'Teks Prosedur, Imbuhan me-/-kan/-lah, Surat Pribadi', jp: 27 },
-              { id: 'bi-5-4', judul: 'Bab 4: Belajar Berwirausaha', topik: 'Ide Pokok Biografi Wirausaha, Idiom, Wawancara', jp: 27 }
-            ],
-            2: [
-              { id: 'bi-5-5', judul: 'Bab 5: Menjadi Warga Dunia', topik: 'Singkatan & Akronim, Fakta dan Opini, Surel & Eksplanasi', jp: 27 },
-              { id: 'bi-5-6', judul: 'Bab 6: Cinta Indonesia', topik: 'Huruf Kapital, Angka & Bilangan, Teks Pengumuman', jp: 27 },
-              { id: 'bi-5-7', judul: 'Bab 7: Sayangi Bumi', topik: 'Hubungan Sebab-Akibat, Imbuhan pe-an, Teks Eksposisi', jp: 27 },
-              { id: 'bi-5-8', judul: 'Bab 8: Bergerak Bersama', topik: 'Awalan ter-, Pantun Nasihat & Naskah Pidato', jp: 27 }
-            ]
-          },
-          6: {
-            1: [
-              { id: 'bi-6-1', judul: 'Bab 1: Bangga Menjadi Anak Indonesia', topik: 'Unsur Intrinsik Cerpen, Formulir & Surat Resmi', jp: 27 },
-              { id: 'bi-6-2', judul: 'Bab 2: Musisi Indonesia di Pentas Dunia', topik: 'Peta Pikiran, Wawancara Tokoh Seni, Diplomasi Budaya', jp: 27 },
-              { id: 'bi-6-3', judul: 'Bab 3: Taman Nasional dan Situs Warisan Dunia', topik: 'Legenda, Fakta vs Opini, Laporan Hasil Pengamatan', jp: 27 },
-              { id: 'bi-6-4', judul: 'Bab 4: Jeda untuk Iklim', topik: 'Teks Eksplanasi Ilmiah Perubahan Iklim & Poster Aksi', jp: 27 }
-            ],
-            2: [
-              { id: 'bi-6-5', judul: 'Bab 5: Anak-Anak yang Mengubah Dunia', topik: 'Teks Biografi Tokoh Muda & Teks Pidato Persuasif', jp: 27 },
-              { id: 'bi-6-6', judul: 'Bab 6: Liburan Perpisahan Kelas', topik: 'Debat Sederhana, Skala Prioritas Anggaran, Iklan & Kuitansi', jp: 27 },
-              { id: 'bi-6-7', judul: 'Bab 7: Aku Bisa Berempati', topik: 'Ungkapan & Peribahasa, Puisi Empati, Resensi Buku', jp: 27 },
-              { id: 'bi-6-8', judul: 'Bab 8: Aman di Dunia Maya', topik: 'Esai Argumentatif, Literasi Digital & Penyuntingan Naskah', jp: 27 }
-            ]
-          }
+        bab: {
+          1: { 1: [{ id: 'bi1-1', judul: 'Bab 1: Bunyi Apa?', topik: 'Huruf, Bunyi Benda & Suku Kata ba-bi-bu-be-bo', jp: 27 }, { id: 'bi1-2', judul: 'Bab 2: Ayo Bermain!', topik: 'Aturan Bermain & Kalimat Tanya', jp: 27 }, { id: 'bi1-3', judul: 'Bab 3: Awas Kuman!', topik: 'Kebersihan Diri & Suku Kata ka-ki-ku-ke-ko', jp: 27 }, { id: 'bi1-4', judul: 'Bab 4: Aku Bisa!', topik: 'Gerakan Tubuh & Suku Kata la-li-lu-le-lo', jp: 27 }], 2: [{ id: 'bi1-5', judul: 'Bab 5: Teman Baru', topik: 'Sikap Ramah & Suku Kata ma-mi-mu-me-mo', jp: 27 }, { id: 'bi1-6', judul: 'Bab 6: Berbeda Itu Tak Apa', topik: 'Keragaman Fisik & Kebiasaan', jp: 27 }, { id: 'bi1-7', judul: 'Bab 7: Aku Ingin', topik: 'Kebutuhan vs Keinginan & Menabung', jp: 27 }, { id: 'bi1-8', judul: 'Bab 8: Di Sekitar Rumah', topik: 'Denah Rumah & Profesi Lingkungan', jp: 27 }] },
+          2: { 1: [{ id: 'bi2-1', judul: 'Bab 1: Mengenal Perasaan', topik: 'Ekspresi Perasaan, Tanda Titik & Huruf Kapital', jp: 27 }, { id: 'bi2-2', judul: 'Bab 2: Menjaga Kesehatan', topik: 'Kesehatan Mata & Kalimat SPO', jp: 27 }, { id: 'bi2-3', judul: 'Bab 3: Berhati-hati di Mana Saja', topik: 'Keselamatan Jalan & Imbuhan di-', jp: 27 }, { id: 'bi2-4', judul: 'Bab 4: Keluargaku Unik', topik: 'Keberagaman Keluarga & Kalimat Aktif/Pasif', jp: 27 }], 2: [{ id: 'bi2-5', judul: 'Bab 5: Berteman dalam Keragaman', topik: 'Fabel, Tanda Koma & Kata Sifat', jp: 27 }, { id: 'bi2-6', judul: 'Bab 6: Bijak Memakai Uang', topik: 'Pekerjaan & Pantun', jp: 27 }, { id: 'bi2-7', judul: 'Bab 7: Sayang Lingkungan', topik: 'Hemat Air & Listrik, Memilah Sampah', jp: 27 }, { id: 'bi2-8', judul: 'Bab 8: Hobi yang Jadi Prestasi', topik: 'Teks Prosedur Sederhana', jp: 27 }] },
+          3: { 1: [{ id: 'bi3-1', judul: 'Bab 1: Ayo, Main!', topik: 'Permainan Tradisional & Ide Pokok', jp: 27 }, { id: 'bi3-2', judul: 'Bab 2: Kawan Seiring', topik: 'Kerja Sama & Sinonim/Antonim', jp: 27 }, { id: 'bi3-3', judul: 'Bab 3: Pengobar Semangat', topik: 'Pantang Menyerah & Teks Narasi', jp: 27 }, { id: 'bi3-4', judul: 'Bab 4: Senyum di Sekitarku', topik: 'Profesi Masyarakat', jp: 27 }], 2: [{ id: 'bi3-5', judul: 'Bab 5: Bola-Bola Cokelat', topik: 'Kewirausahaan Anak & Poster', jp: 27 }, { id: 'bi3-6', judul: 'Bab 6: Tersesat', topik: 'Petunjuk Arah & Pengumuman', jp: 27 }, { id: 'bi3-7', judul: 'Bab 7: Aku dan Si Merah', topik: 'Merawat Hewan & Tumbuhan', jp: 27 }, { id: 'bi3-8', judul: 'Bab 8: Sahabat dari Seberang', topik: 'Surat Pribadi & Literasi Digital', jp: 27 }] },
+          4: { 1: [{ id: 'bi4-1', judul: 'Bab 1: Sudah Besar', topik: 'Kalimat Transitif & Intransitif, Kamus', jp: 27 }, { id: 'bi4-2', judul: 'Bab 2: Di Bawah Atap', topik: 'Awalan me- & Kalimat Majemuk Setara', jp: 27 }, { id: 'bi4-3', judul: 'Bab 3: Lihat Sekitar', topik: 'Teks Argumentasi & Denah Lalu Lintas', jp: 27 }, { id: 'bi4-4', judul: 'Bab 4: Meliuk dan Menerjang', topik: 'Ide Pokok & Wawancara', jp: 27 }], 2: [{ id: 'bi4-5', judul: 'Bab 5: Bertukar dan Membayar', topik: 'Teks Prosedur & Literasi Finansial', jp: 27 }, { id: 'bi4-6', judul: 'Bab 6: Satu Titik', topik: 'Teks Deskripsi Alam Indonesia & Puisi', jp: 27 }, { id: 'bi4-7', judul: 'Bab 7: Asal-Usul', topik: 'Rima Lagu & Narasi Sejarah Leluhur', jp: 27 }, { id: 'bi4-8', judul: 'Bab 8: Sehatlah Ragaku', topik: 'Teks Eksplanasi Kesehatan, Fakta vs Opini', jp: 27 }] },
+          5: { 1: [{ id: 'bi5-1', judul: 'Bab 1: Aku yang Unik', topik: 'Kata Sifat, Sinonim/Antonim & Teks Deskripsi', jp: 27 }, { id: 'bi5-2', judul: 'Bab 2: Buku Jendela Dunia', topik: 'Unsur Intrinsik Cerita & Majas', jp: 27 }, { id: 'bi5-3', judul: 'Bab 3: Ekspresi Diri Melalui Hobi', topik: 'Teks Prosedur & Surat Pribadi', jp: 27 }, { id: 'bi5-4', judul: 'Bab 4: Belajar Berwirausaha', topik: 'Teks Biografi Wirausaha & Wawancara', jp: 27 }], 2: [{ id: 'bi5-5', judul: 'Bab 5: Menjadi Warga Dunia', topik: 'Singkatan/Akronim, Fakta vs Opini & Surel', jp: 27 }, { id: 'bi5-6', judul: 'Bab 6: Cinta Indonesia', topik: 'Huruf Kapital & Teks Pengumuman', jp: 27 }, { id: 'bi5-7', judul: 'Bab 7: Sayangi Bumi', topik: 'Sebab-Akibat & Teks Eksposisi Lingkungan', jp: 27 }, { id: 'bi5-8', judul: 'Bab 8: Bergerak Bersama', topik: 'Pantun Nasihat & Naskah Pidato', jp: 27 }] },
+          6: { 1: [{ id: 'bi6-1', judul: 'Bab 1: Bangga Menjadi Anak Indonesia', topik: 'Cerpen, Formulir & Surat Resmi', jp: 27 }, { id: 'bi6-2', judul: 'Bab 2: Musisi Indonesia di Pentas Dunia', topik: 'Peta Pikiran & Wawancara Seni', jp: 27 }, { id: 'bi6-3', judul: 'Bab 3: Taman Nasional dan Situs Warisan Dunia', topik: 'Legenda & Laporan Hasil Pengamatan', jp: 27 }, { id: 'bi6-4', judul: 'Bab 4: Jeda untuk Iklim', topik: 'Teks Eksplanasi Perubahan Iklim', jp: 27 }], 2: [{ id: 'bi6-5', judul: 'Bab 5: Anak-Anak yang Mengubah Dunia', topik: 'Biografi Tokoh & Pidato Persuasif', jp: 27 }, { id: 'bi6-6', judul: 'Bab 6: Liburan Perpisahan Kelas', topik: 'Debat Sederhana & Skala Prioritas', jp: 27 }, { id: 'bi6-7', judul: 'Bab 7: Aku Bisa Berempati', topik: 'Peribahasa, Puisi & Resensi Buku', jp: 27 }, { id: 'bi6-8', judul: 'Bab 8: Aman di Dunia Maya', topik: 'Esai Argumentatif & Literasi Digital', jp: 27 }] }
         }
       },
       ipas: {
-        id: 'ipas',
-        namaMapel: 'IPAS (Ilmu Pengetahuan Alam dan Sosial)',
+        id: 'ipas', namaMapel: 'IPAS (Ilmu Pengetahuan Alam dan Sosial)', jpIntraMinggu: 5,
         bukuReferensi: 'Buku Siswa IPAS SD/MI Edisi Revisi Terbaru — SIBI Kemendikbudristek',
-        jpIntraMinggu: 5,
-        jpKoMinggu: 1,
-        cpRingkas: {
-          A: 'Fase A: Konsep IPAS terintegrasi ke dalam mata pelajaran Bahasa Indonesia, Pendidikan Pancasila, dan Matematika sebagai pengenalan lingkungan diri dan keluarga.',
-          B: 'Peserta didik menganalisis hubungan bentuk serta fungsi bagian tubuh manusia, pancaindra, siklus hidup makhluk hidup, wujud zat, sumber & bentuk energi, gaya, serta keragaman budaya dan bentang alam Indonesia.',
-          C: 'Peserta didik melakukan simulasi menggunakan gambar/bagan/alat sederhana tentang sistem organ tubuh manusia, ekosistem, gelombang cahaya dan bunyi, tata surya, perjuangan bangsa, serta kegiatan ekonomi.'
+        cp: {
+          A: 'Fase A: Konsep IPAS terintegrasi dalam Bahasa Indonesia, Pendidikan Pancasila, dan Matematika.',
+          B: 'Peserta didik menganalisis bentuk & fungsi tubuh, siklus hidup, wujud zat, perubahan energi, gaya, keragaman budaya, dan bentang alam Indonesia.',
+          C: 'Peserta didik menyimulasikan sistem organ tubuh, ekosistem, gelombang cahaya & bunyi, tata surya, perjuangan bangsa, serta kegiatan ekonomi.'
         },
-        babPerKelas: {
-          3: {
-            1: [
-              { id: 'ipas-3-1', judul: 'Bab 1: Mari Kenali Hewan di Sekitar Kita', topik: 'Keanekaragaman Hewan, Bagian Tubuh Hewan, dan Fungsinya', jp: 22 },
-              { id: 'ipas-3-2', judul: 'Bab 2: Ayo, Mengenal Siklus pada Makhluk Hidup', topik: 'Siklus Hidup Manusia, Hewan (Metamorfosis), dan Tumbuhan', jp: 23 },
-              { id: 'ipas-3-3', judul: 'Bab 3: Hidup Bersama Alam', topik: 'Ekosistem, Komponen Biotik & Abiotik, dan Peran Makhluk Hidup', jp: 22 },
-              { id: 'ipas-3-4', judul: 'Bab 4: Berkenalan dengan Energi', topik: 'Sumber Energi di Sekitar Kita dan Cara Menghemat Energi', jp: 23 }
-            ],
-            2: [
-              { id: 'ipas-3-5', judul: 'Bab 5: Aku dan Lingkungan Sekitarku', topik: 'Denah Rumah & Sekolah, Arah Mata Angin, dan Kenampakan Alam', jp: 22 },
-              { id: 'ipas-3-6', judul: 'Bab 6: Aku Bagian dari Masyarakat', topik: 'Tata Kelola Kota/Kabupaten, Pemerintahan Desa, dan Pemimpin Daerah', jp: 23 },
-              { id: 'ipas-3-7', judul: 'Bab 7: Cerita dari Kampung Halaman', topik: 'Tradisi Keluarga, Budaya Daerah, dan Nilai Kearifan Lokal', jp: 22 },
-              { id: 'ipas-3-8', judul: 'Bab 8: Bentang Alam Indonesia', topik: 'Ragam Bentang Alam & Adaptasi Masyarakat', jp: 23 }
-            ]
-          },
-          4: {
-            1: [
-              { id: 'ipas-4-1', judul: 'Bab 1: Mengubah Bentuk Energi', topik: 'Transformasi Energi di Sekitar Kita, Fotosintesis, Sumber Energi Terbarukan', jp: 22 },
-              { id: 'ipas-4-2', judul: 'Bab 2: Gaya di Sekitar Kita', topik: 'Pengaruh Gaya terhadap Benda, Gaya Gesek, Gaya Magnet & Gravitasi', jp: 23 },
-              { id: 'ipas-4-3', judul: 'Bab 3: Di Sini Tempat Tinggalku!', topik: 'Mengenal Peta, Ragam Bentang Alam & Keterkaitannya dengan Profesi', jp: 22 },
-              { id: 'ipas-4-4', judul: 'Bab 4: Iklim dan Perubahannya', topik: 'Musim & Iklim di Indonesia, Efek Rumah Kaca, Mitigasi Perubahan Iklim', jp: 23 }
-            ],
-            2: [
-              { id: 'ipas-4-5', judul: 'Bab 5: Ini Khas Daerahku!', topik: 'Keunikan Kebiasaan Masyarakat, Kekayaan Alam & Produk Unggulan Daerah', jp: 22 },
-              { id: 'ipas-4-6', judul: 'Bab 6: Peranku di Lingkungan Sekolah dan Masyarakat', topik: 'Peran & Tanggung Jawab Sosial, Peraturan & Norma di Lingkungan', jp: 23 },
-              { id: 'ipas-4-7', judul: 'Bab 7: Keragaman Budaya dan Kearifan Lokal', topik: 'Kearifan Lokal Daerah, Tradisi Nusantara & Sikap Melestarikan Budaya', jp: 22 },
-              { id: 'ipas-4-8', judul: 'Bab 8: Menjadi Pahlawan Lingkungan', topik: 'Jejak Karbon, Pengelolaan Sampah Bijak & Aksi Nyata Pelestarian Alam', jp: 23 }
-            ]
-          },
-          5: {
-            1: [
-              { id: 'ipas-5-1', judul: 'Bab 1: Di Mana Indonesia Berada?', topik: 'Letak Geografis & Astronomis Indonesia, Negara Maritim & Agraris', jp: 22 },
-              { id: 'ipas-5-2', judul: 'Bab 2: Bagaimana Aku Memenuhi Kebutuhanku?', topik: 'Kebutuhan Dasar Manusia, Kegiatan Ekonomi (Produksi, Distribusi, Konsumsi)', jp: 23 },
-              { id: 'ipas-5-3', judul: 'Bab 3: Harmoni dalam Ekosistem', topik: 'Rantai Makanan, Jaring-Jaring Makanan, Transfer Energi', jp: 22 },
-              { id: 'ipas-5-4', judul: 'Bab 4: Air Sumber Kehidupan', topik: 'Siklus Air (Hidrologi), Manfaat Air, dan Konservasi Sumber Daya Air', jp: 23 }
-            ],
-            2: [
-              { id: 'ipas-5-5', judul: 'Bab 5: Daerahku yang Bersejarah', topik: 'Warisan Budaya Benda & Tak Benda, Sejarah Daerah & Tokoh Lokal', jp: 22 },
-              { id: 'ipas-5-6', judul: 'Bab 6: Perubahan pada Diriku', topik: 'Tahapan Pertumbuhan Manusia, Ciri Masa Pubertas & Kesehatan Reproduksi', jp: 23 },
-              { id: 'ipas-5-7', judul: 'Bab 7: Bermain dengan Cahaya', topik: 'Sifat-Sifat Cahaya, Pembentukan Bayangan, Cermin & Bagian Mata Manusia', jp: 22 },
-              { id: 'ipas-5-8', judul: 'Bab 8: Ramai karena Bunyi', topik: 'Sifat Perambatan Bunyi, Pemantulan & Penyerapan Bunyi, Bagian Telinga', jp: 23 }
-            ]
-          },
-          6: {
-            1: [
-              { id: 'ipas-6-1', judul: 'Bab 1: Makanan Bergizi untuk Kesehatan Pencernaanmu', topik: 'Organ Pencernaan Manusia, Zat Gizi Seimbang, dan Pencegahan Gangguan Pencernaan', jp: 30 },
-              { id: 'ipas-6-2', judul: 'Bab 2: Tarik dan Embuskan', topik: 'Organ Pernapasan Manusia, Mekanisme Pernapasan, dan Kesehatan Paru-Paru', jp: 30 },
-              { id: 'ipas-6-3', judul: 'Bab 3: Jejak Sang Pahlawan', topik: 'Kedatangan Bangsa Asing, Perjuangan Pahlawan Nasional, dan Kemerdekaan RI', jp: 30 }
-            ],
-            2: [
-              { id: 'ipas-6-4', judul: 'Bab 4: Kearifan Lokal, Warisan Leluhur untuk Persatuan Bangsa', topik: 'Keragaman Budaya, Kearifan Lokal Nusantara, dan Kerja Sama Antarwilayah', jp: 30 },
-              { id: 'ipas-6-5', judul: 'Bab 5: Energi untuk Masa Depan', topik: 'Krisis Energi Fosil, Energi Terbarukan (Surya, Angin, Air, Bioenergi)', jp: 30 },
-              { id: 'ipas-6-6', judul: 'Bab 6: Mengembara di Jagat Raya', topik: 'Sistem Tata Surya, Rotasi & Revolusi Bumi, Gerhana Matahari & Bulan', jp: 30 }
-            ]
-          }
+        bab: {
+          1: { 1: [{ id: 'ip1-1', judul: 'Integrasi IPAS Fase A (Kelas 1)', topik: 'Pengenalan Diri, Pancaindra & Lingkungan Rumah', jp: 20 }], 2: [{ id: 'ip1-2', judul: 'Integrasi IPAS Fase A (Kelas 1 Smt 2)', topik: 'Hewan, Tumbuhan & Cuaca di Sekitar', jp: 20 }] },
+          2: { 1: [{ id: 'ip2-1', judul: 'Integrasi IPAS Fase A (Kelas 2)', topik: 'Kebersihan Lingkungan & Sumber Energi Rumah', jp: 20 }], 2: [{ id: 'ip2-2', judul: 'Integrasi IPAS Fase A (Kelas 2 Smt 2)', topik: 'Merawat Makhluk Hidup & Keselamatan', jp: 20 }] },
+          3: { 1: [{ id: 'ip3-1', judul: 'Bab 1: Mari Kenali Hewan di Sekitar Kita', topik: 'Keanekaragaman Hewan & Fungsinya', jp: 22 }, { id: 'ip3-2', judul: 'Bab 2: Ayo, Mengenal Siklus pada Makhluk Hidup', topik: 'Metamorfosis & Siklus Hidup', jp: 23 }, { id: 'ip3-3', judul: 'Bab 3: Hidup Bersama Alam', topik: 'Ekosistem Biotik & Abiotik', jp: 22 }, { id: 'ip3-4', judul: 'Bab 4: Berkenalan dengan Energi', topik: 'Sumber Energi & Hemat Energi', jp: 23 }], 2: [{ id: 'ip3-5', judul: 'Bab 5: Aku dan Lingkungan Sekitarku', topik: 'Denah & Arah Mata Angin', jp: 22 }, { id: 'ip3-6', judul: 'Bab 6: Aku Bagian dari Masyarakat', topik: 'Pemerintahan Desa/Kota', jp: 23 }, { id: 'ip3-7', judul: 'Bab 7: Cerita dari Kampung Halaman', topik: 'Tradisi & Kearifan Lokal', jp: 22 }, { id: 'ip3-8', judul: 'Bab 8: Bentang Alam Indonesia', topik: 'Dataran Tinggi, Rendah & Pesisir', jp: 23 }] },
+          4: { 1: [{ id: 'ip4-1', judul: 'Bab 1: Mengubah Bentuk Energi', topik: 'Transformasi Energi, Fotosintesis & Energi Terbarukan', jp: 22 }, { id: 'ip4-2', judul: 'Bab 2: Gaya di Sekitar Kita', topik: 'Gaya Otot, Gesek, Magnet & Gravitasi', jp: 23 }, { id: 'ip4-3', judul: 'Bab 3: Di Sini Tempat Tinggalku!', topik: 'Peta, Bentang Alam & Profesi Daerah', jp: 22 }, { id: 'ip4-4', judul: 'Bab 4: Iklim dan Perubahannya', topik: 'Musim, Efek Rumah Kaca & Mitigasi Iklim', jp: 23 }], 2: [{ id: 'ip4-5', judul: 'Bab 5: Ini Khas Daerahku!', topik: 'Kekayaan Alam & Produk Unggulan Daerah', jp: 22 }, { id: 'ip4-6', judul: 'Bab 6: Peranku di Lingkungan Sekolah dan Masyarakat', topik: 'Peran Sosial, Norma & Tanggung Jawab', jp: 23 }, { id: 'ip4-7', judul: 'Bab 7: Keragaman Budaya dan Kearifan Lokal', topik: 'Tradisi Nusantara & Pelestarian Budaya', jp: 22 }, { id: 'ip4-8', judul: 'Bab 8: Menjadi Pahlawan Lingkungan', topik: 'Jejak Karbon & Pengelolaan Sampah', jp: 23 }] },
+          5: { 1: [{ id: 'ip5-1', judul: 'Bab 1: Di Mana Indonesia Berada?', topik: 'Letak Geografis & Astronomis, Negara Maritim & Agraris', jp: 22 }, { id: 'ip5-2', judul: 'Bab 2: Bagaimana Aku Memenuhi Kebutuhanku?', topik: 'Kebutuhan Manusia & Kegiatan Ekonomi', jp: 23 }, { id: 'ip5-3', judul: 'Bab 3: Harmoni dalam Ekosistem', topik: 'Rantai Makanan & Jaring-Jaring Makanan', jp: 22 }, { id: 'ip5-4', judul: 'Bab 4: Air Sumber Kehidupan', topik: 'Siklus Air & Konservasi Air', jp: 23 }], 2: [{ id: 'ip5-5', judul: 'Bab 5: Daerahku yang Bersejarah', topik: 'Warisan Budaya & Sejarah Daerah', jp: 22 }, { id: 'ip5-6', judul: 'Bab 6: Perubahan pada Diriku', topik: 'Pertumbuhan Manusia & Masa Pubertas', jp: 23 }, { id: 'ip5-7', judul: 'Bab 7: Bermain dengan Cahaya', topik: 'Sifat Cahaya, Cermin & Bagian Mata', jp: 22 }, { id: 'ip5-8', judul: 'Bab 8: Ramai karena Bunyi', topik: 'Sifat Bunyi & Bagian Telinga', jp: 23 }] },
+          6: { 1: [{ id: 'ip6-1', judul: 'Bab 1: Makanan Bergizi untuk Kesehatan Pencernaanmu', topik: 'Organ Pencernaan & Gizi Seimbang', jp: 30 }, { id: 'ip6-2', judul: 'Bab 2: Tarik dan Embuskan', topik: 'Organ & Kesehatan Pernapasan', jp: 30 }, { id: 'ip6-3', judul: 'Bab 3: Jejak Sang Pahlawan', topik: 'Perjuangan Pahlawan & Kemerdekaan RI', jp: 30 }], 2: [{ id: 'ip6-4', judul: 'Bab 4: Kearifan Lokal, Warisan Leluhur untuk Persatuan Bangsa', topik: 'Keragaman Budaya & Kerja Sama', jp: 30 }, { id: 'ip6-5', judul: 'Bab 5: Energi untuk Masa Depan', topik: 'Energi Terbarukan & Hemat Energi', jp: 30 }, { id: 'ip6-6', judul: 'Bab 6: Mengembara di Jagat Raya', topik: 'Sistem Tata Surya, Rotasi & Revolusi Bumi', jp: 30 }] }
         }
       },
       matematika: {
-        id: 'matematika',
-        namaMapel: 'Matematika',
+        id: 'matematika', namaMapel: 'Matematika', jpIntraMinggu: 5,
         bukuReferensi: 'Buku Siswa Matematika SD/MI Edisi Revisi Terbaru — SIBI Kemendikbudristek',
-        jpIntraMinggu: 5,
-        jpKoMinggu: 1,
-        cpRingkas: {
-          A: 'Peserta didik menunjukkan pemahaman bilangan cacah sampai 100, penjumlahan dan pengurangan, pengukuran panjang/berat tidak baku, serta mengenal bangun datar dan bangun ruang sederhana.',
-          B: 'Peserta didik menunjukkan pemahaman dan intuisi bilangan pada bilangan cacah sampai 10.000, pecahan senilai, pola bilangan, pengukuran luas dan volume, ciri bangun datar, serta diagram batang.',
-          C: 'Peserta didik mampu mengoperasikan bilangan cacah sampai 1.000.000, pecahan dan desimal, rasio/perbandingan, keliling dan luas bangun datar, volume kubus dan balok, serta peluang.'
+        cp: {
+          A: 'Pemahaman bilangan cacah sampai 100, penjumlahan & pengurangan, pengukuran tidak baku, dan bangun datar sederhana.',
+          B: 'Bilangan cacah sampai 10.000, pecahan senilai, pola bilangan, pengukuran luas & volume, bangun datar, dan diagram batang.',
+          C: 'Bilangan cacah sampai 1.000.000, pecahan & desimal, rasio, luas bangun datar, volume kubus & balok, serta peluang.'
         },
-        babPerKelas: {
-          1: {
-            1: [
-              { id: 'mtk-1-1', judul: 'Bab 1: Ayo Membilang sampai dengan 10', topik: 'Menghitung, Membaca, Menulis, dan Membandingkan Bilangan 1–10', jp: 22 },
-              { id: 'mtk-1-2', judul: 'Bab 2: Penjumlahan sampai dengan 10', topik: 'Cerita Penjumlahan, Pasangan Bilangan, dan Soal Cerita', jp: 23 },
-              { id: 'mtk-1-3', judul: 'Bab 3: Pengurangan sampai dengan 10', topik: 'Cerita Pengurangan dan Hubungan Penjumlahan-Pengurangan', jp: 22 },
-              { id: 'mtk-1-4', judul: 'Bab 4: Mengenal Bentuk', topik: 'Segitiga, Segiempat, dan Bentuk Lengkung', jp: 23 }
-            ],
-            2: [
-              { id: 'mtk-1-5', judul: 'Bab 5: Ayo Membilang sampai dengan 20', topik: 'Nilai Tempat Puluhan & Satuan (11–20)', jp: 22 },
-              { id: 'mtk-1-6', judul: 'Bab 6: Penjumlahan dan Pengurangan sampai dengan 20', topik: 'Strategi Penjumlahan & Pengurangan Bilangan Belasan', jp: 23 },
-              { id: 'mtk-1-7', judul: 'Bab 7: Mengukur Panjang Benda', topik: 'Mengukur Panjang Benda dengan Satuan Tidak Baku', jp: 22 },
-              { id: 'mtk-1-8', judul: 'Bab 8: Mengenal Diagram', topik: 'Mengelompokkan Data dan Diagram Gambar Sederhana', jp: 23 }
-            ]
-          },
-          2: {
-            1: [
-              { id: 'mtk-2-1', judul: 'Bab 1: Ayo Membilang sampai dengan 50', topik: 'Nilai Tempat Puluhan & Satuan (21–50)', jp: 22 },
-              { id: 'mtk-2-2', judul: 'Bab 2: Penjumlahan dan Pengurangan', topik: 'Berbagai Cara Penjumlahan & Pengurangan sampai 50', jp: 23 },
-              { id: 'mtk-2-3', judul: 'Bab 3: Bentuk di Sekitar Kita', topik: 'Bangun Datar & Bangun Ruang Sederhana', jp: 22 },
-              { id: 'mtk-2-4', judul: 'Bab 4: Posisi Benda dan Pola di Sekitar Kita', topik: 'Posisi Benda dan Pola Gambar/Gerakan', jp: 23 }
-            ],
-            2: [
-              { id: 'mtk-2-5', judul: 'Bab 5: Pecahan', topik: 'Mengenal Setengah (1/2) dan Seperempat (1/4)', jp: 22 },
-              { id: 'mtk-2-6', judul: 'Bab 6: Pengukuran', topik: 'Mengukur Berat Benda dan Waktu (Jam, Menit, Detik)', jp: 23 },
-              { id: 'mtk-2-7', judul: 'Bab 7: Ayo Membilang sampai dengan 100', topik: 'Bilangan Cacah sampai 100 dan Nilai Tempat', jp: 22 },
-              { id: 'mtk-2-8', judul: 'Bab 8: Berbagai Diagram', topik: 'Diagram Turus dan Diagram Gambar', jp: 23 }
-            ]
-          },
-          3: {
-            1: [
-              { id: 'mtk-3-1', judul: 'Bab 1: Bilangan Cacah sampai 1.000', topik: 'Nilai Tempat Ratusan, Penjumlahan & Pengurangan Bersusun', jp: 30 },
-              { id: 'mtk-3-2', judul: 'Bab 2: Kalimat Matematika', topik: 'Kalimat Matematika Penjumlahan & Pengurangan', jp: 30 },
-              { id: 'mtk-3-3', judul: 'Bab 3: Pengukuran Panjang dan Berat', topik: 'Satuan Baku Panjang (mm, cm, m) dan Berat (gram, kg)', jp: 30 }
-            ],
-            2: [
-              { id: 'mtk-3-4', judul: 'Bab 4: Unsur-Unsur Bangun Datar', topik: 'Sisi, Sudut, Titik Sudut, dan Garis Sejajar/Tegak Lurus', jp: 45 },
-              { id: 'mtk-3-5', judul: 'Bab 5: Penyajian Data dalam Tabel', topik: 'Mengurutkan dan Menyajikan Data Lingkungan dalam Tabel', jp: 45 }
-            ]
-          },
-          4: {
-            1: [
-              { id: 'mtk-4-1', judul: 'Bab 1: Bilangan Cacah sampai 10.000', topik: 'Nilai Tempat Ribuan, Operasi Hitung Campuran, Faktor & Kelipatan', jp: 30 },
-              { id: 'mtk-4-2', judul: 'Bab 2: Pecahan', topik: 'Pecahan Senilai, Desimal & Persen', jp: 30 },
-              { id: 'mtk-4-3', judul: 'Bab 3: Pola Gambar dan Pola Bilangan', topik: 'Pola Gambar & Pola Bilangan Membesar/Mengecil', jp: 30 }
-            ],
-            2: [
-              { id: 'mtk-4-4', judul: 'Bab 4: Pengukuran Luas dan Volume', topik: 'Pengukuran Luas (cm², m²) serta Volume (ml, liter)', jp: 30 },
-              { id: 'mtk-4-5', judul: 'Bab 5: Bangun Datar', topik: 'Ciri-Ciri Segitiga & Segiempat serta Dekomposisi Bangun', jp: 30 },
-              { id: 'mtk-4-6', judul: 'Bab 6: Piktogram dan Diagram Batang', topik: 'Menyajikan Data Lingkungan dalam Diagram Batang', jp: 30 }
-            ]
-          },
-          5: {
-            1: [
-              { id: 'mtk-5-1', judul: 'Bab 1: Bilangan Cacah sampai 100.000', topik: 'Nilai Tempat Puluh Ribuan & Operasi Hitung', jp: 22 },
-              { id: 'mtk-5-2', judul: 'Bab 2: KPK dan FPB', topik: 'Faktorisasi Prima, KPK & FPB dalam Soal Cerita', jp: 23 },
-              { id: 'mtk-5-3', judul: 'Bab 3: Bilangan Pecahan', topik: 'Penjumlahan & Pengurangan Pecahan Berbeda Penyebut', jp: 22 },
-              { id: 'mtk-5-4', judul: 'Bab 4: Keliling Bangun Datar', topik: 'Keliling Segitiga, Segiempat, dan Gabungan Bangun Datar', jp: 23 }
-            ],
-            2: [
-              { id: 'mtk-5-5', judul: 'Bab 5: Luas Daerah Bangun Datar', topik: 'Luas Jajargenjang, Trapesium, Belah Ketupat, Layang-Layang', jp: 22 },
-              { id: 'mtk-5-6', judul: 'Bab 6: Sudut', topik: 'Pengukuran Besar Sudut dengan Busur Derajat', jp: 23 },
-              { id: 'mtk-5-7', judul: 'Bab 7: Membandingkan Ciri-Ciri Bangun Datar', topik: 'Karakteristik Segitiga & Macam Segiempat', jp: 15 },
-              { id: 'mtk-5-8', judul: 'Bab 8: Data & Bab 9: Bilangan Cacah sampai 1.000.000', topik: 'Diagram Batang Ganda dan Bilangan Jutaan', jp: 30 }
-            ]
-          },
-          6: {
-            1: [
-              { id: 'mtk-6-1', judul: 'Bab 1: Pecahan dan Desimal', topik: 'Perkalian & Pembagian Pecahan dan Desimal', jp: 45 },
-              { id: 'mtk-6-2', judul: 'Bab 2: Rasio', topik: 'Konsep Rasio, Kesamaan Rasio, dan Penerapan pada Skala', jp: 45 }
-            ],
-            2: [
-              { id: 'mtk-6-3', judul: 'Bab 3: Kubus dan Balok', topik: 'Mengonstruksi & Mengurai Kubus/Balok dan Visualisasi Spasial', jp: 45 },
-              { id: 'mtk-6-4', judul: 'Bab 4: Peluang', topik: 'Skala Peluang dan Permainan Kejadian Sederhana', jp: 45 }
-            ]
-          }
+        bab: {
+          1: { 1: [{ id: 'mt1-1', judul: 'Bab 1: Ayo Membilang sampai dengan 10', topik: 'Bilangan 1–10', jp: 22 }, { id: 'mt1-2', judul: 'Bab 2: Penjumlahan sampai dengan 10', topik: 'Penjumlahan Dasar', jp: 23 }, { id: 'mt1-3', judul: 'Bab 3: Pengurangan sampai dengan 10', topik: 'Pengurangan Dasar', jp: 22 }, { id: 'mt1-4', judul: 'Bab 4: Mengenal Bentuk', topik: 'Segitiga, Segiempat & Lengkung', jp: 23 }], 2: [{ id: 'mt1-5', judul: 'Bab 5: Ayo Membilang sampai dengan 20', topik: 'Puluhan & Satuan 11–20', jp: 22 }, { id: 'mt1-6', judul: 'Bab 6: Penjumlahan dan Pengurangan sampai 20', topik: 'Operasi Bilangan Belasan', jp: 23 }, { id: 'mt1-7', judul: 'Bab 7: Mengukur Panjang Benda', topik: 'Satuan Tidak Baku', jp: 22 }, { id: 'mt1-8', judul: 'Bab 8: Mengenal Diagram', topik: 'Diagram Gambar Sederhana', jp: 23 }] },
+          2: { 1: [{ id: 'mt2-1', judul: 'Bab 1: Ayo Membilang sampai dengan 50', topik: 'Nilai Tempat 21–50', jp: 22 }, { id: 'mt2-2', judul: 'Bab 2: Penjumlahan dan Pengurangan', topik: 'Operasi Hitung sampai 50', jp: 23 }, { id: 'mt2-3', judul: 'Bab 3: Bentuk di Sekitar Kita', topik: 'Bangun Datar & Ruang', jp: 22 }, { id: 'mt2-4', judul: 'Bab 4: Posisi Benda dan Pola', topik: 'Pola Gambar & Gerakan', jp: 23 }], 2: [{ id: 'mt2-5', judul: 'Bab 5: Pecahan', topik: 'Setengah (1/2) & Seperempat (1/4)', jp: 22 }, { id: 'mt2-6', judul: 'Bab 6: Pengukuran', topik: 'Berat Benda & Waktu', jp: 23 }, { id: 'mt2-7', judul: 'Bab 7: Ayo Membilang sampai 100', topik: 'Bilangan Cacah sampai 100', jp: 22 }, { id: 'mt2-8', judul: 'Bab 8: Berbagai Diagram', topik: 'Diagram Turus & Gambar', jp: 23 }] },
+          3: { 1: [{ id: 'mt3-1', judul: 'Bab 1: Bilangan Cacah sampai 1.000', topik: 'Nilai Tempat Ratusan & Operasi Bersusun', jp: 30 }, { id: 'mt3-2', judul: 'Bab 2: Kalimat Matematika', topik: 'Kalimat Matematika Penjumlahan & Pengurangan', jp: 30 }, { id: 'mt3-3', judul: 'Bab 3: Pengukuran Panjang dan Berat', topik: 'Satuan Baku Panjang & Berat', jp: 30 }], 2: [{ id: 'mt3-4', judul: 'Bab 4: Unsur-Unsur Bangun Datar', topik: 'Sisi, Sudut & Garis Sejajar', jp: 45 }, { id: 'mt3-5', judul: 'Bab 5: Penyajian Data dalam Tabel', topik: 'Mengurutkan Data dalam Tabel', jp: 45 }] },
+          4: { 1: [{ id: 'mt4-1', judul: 'Bab 1: Bilangan Cacah sampai 10.000', topik: 'Nilai Tempat Ribuan, Faktor & Kelipatan', jp: 30 }, { id: 'mt4-2', judul: 'Bab 2: Pecahan', topik: 'Pecahan Senilai, Desimal & Persen', jp: 30 }, { id: 'mt4-3', judul: 'Bab 3: Pola Gambar dan Pola Bilangan', topik: 'Pola Membesar & Mengecil', jp: 30 }], 2: [{ id: 'mt4-4', judul: 'Bab 4: Pengukuran Luas dan Volume', topik: 'Luas (cm², m²) & Volume (ml, liter)', jp: 30 }, { id: 'mt4-5', judul: 'Bab 5: Bangun Datar', topik: 'Ciri Segitiga & Segiempat', jp: 30 }, { id: 'mt4-6', judul: 'Bab 6: Piktogram dan Diagram Batang', topik: 'Menyajikan Data Diagram Batang', jp: 30 }] },
+          5: { 1: [{ id: 'mt5-1', judul: 'Bab 1: Bilangan Cacah sampai 100.000', topik: 'Nilai Tempat Puluh Ribuan', jp: 22 }, { id: 'mt5-2', judul: 'Bab 2: KPK dan FPB', topik: 'Faktorisasi Prima, KPK & FPB', jp: 23 }, { id: 'mt5-3', judul: 'Bab 3: Bilangan Pecahan', topik: 'Operasi Pecahan Berbeda Penyebut', jp: 22 }, { id: 'mt5-4', judul: 'Bab 4: Keliling Bangun Datar', topik: 'Keliling Segitiga & Segiempat', jp: 23 }], 2: [{ id: 'mt5-5', judul: 'Bab 5: Luas Daerah Bangun Datar', topik: 'Luas Jajargenjang, Trapesium & Layang-layang', jp: 22 }, { id: 'mt5-6', judul: 'Bab 6: Sudut', topik: 'Mengukur Sudut dengan Busur Derajat', jp: 23 }, { id: 'mt5-7', judul: 'Bab 7: Ciri-Ciri Bangun Datar', topik: 'Karakteristik Segitiga & Segiempat', jp: 15 }, { id: 'mt5-8', judul: 'Bab 8: Data & Bab 9: Bilangan sampai 1.000.000', topik: 'Diagram Batang Ganda & Bilangan Jutaan', jp: 30 }] },
+          6: { 1: [{ id: 'mt6-1', judul: 'Bab 1: Pecahan dan Desimal', topik: 'Perkalian & Pembagian Pecahan/Desimal', jp: 45 }, { id: 'mt6-2', judul: 'Bab 2: Rasio', topik: 'Konsep Rasio & Skala', jp: 45 }], 2: [{ id: 'mt6-3', judul: 'Bab 3: Kubus dan Balok', topik: 'Konstruksi & Visualisasi Spasial', jp: 45 }, { id: 'mt6-4', judul: 'Bab 4: Peluang', topik: 'Skala Peluang Sederhana', jp: 45 }] }
         }
       },
       pendidikan_pancasila: {
-        id: 'pendidikan_pancasila',
-        namaMapel: 'Pendidikan Pancasila',
+        id: 'pendidikan_pancasila', namaMapel: 'Pendidikan Pancasila', jpIntraMinggu: 4,
         bukuReferensi: 'Buku Siswa Pendidikan Pancasila SD/MI Edisi Revisi Terbaru — SIBI Kemendikbudristek',
-        jpIntraMinggu: 4,
-        jpKoMinggu: 1,
-        cpRingkas: {
-          A: 'Peserta didik mengenal simbol dan sila-sila Pancasila, aturan di lingkungan keluarga dan sekolah, serta menghargai perbedaan identitas diri dan teman.',
-          B: 'Peserta didik menunjukkan makna sila-sila Pancasila dalam kehidupan sehari-hari, melaksanakan aturan serta hak dan kewajiban, serta menghargai keragaman budaya dan persatuan NKRI.',
-          C: 'Peserta didik memahami kronologi sejarah kelahiran Pancasila, menerapkan nilai-nilai Pancasila sebagai pandangan hidup bangsa, mematuhi norma, serta menjaga keutuhan NKRI.'
+        cp: {
+          A: 'Mengenal simbol & sila Pancasila, aturan di rumah & sekolah, serta menghargai perbedaan.',
+          B: 'Menunjukkan makna sila Pancasila, melaksanakan hak & kewajiban, serta menjaga persatuan NKRI.',
+          C: 'Memahami sejarah kelahiran Pancasila, menerapkan nilai Pancasila, norma, dan keutuhan NKRI.'
         },
-        babPerKelas: {
-          1: {
-            1: [
-              { id: 'pp-1-1', judul: 'Bab 1: Aku Cinta Pancasila', topik: 'Bendera Merah Putih, Lagu Indonesia Raya, Garuda Pancasila', jp: 36 },
-              { id: 'pp-1-2', judul: 'Bab 2: Aku Anak yang Patuh Aturan', topik: 'Aturan di Rumah dan di Sekolah', jp: 36 }
-            ],
-            2: [
-              { id: 'pp-1-3', judul: 'Bab 3: Aku Mengenal Diriku dan Temanku', topik: 'Identitas Diri dan Menghormati Teman', jp: 36 },
-              { id: 'pp-1-4', judul: 'Bab 4: Aku Cinta Lingkungan Tempat Tinggalku', topik: 'Gotong Royong Membersihkan Rumah & Lingkungan', jp: 36 }
-            ]
-          },
-          2: {
-            1: [
-              { id: 'pp-2-1', judul: 'Bab 1: Aku Patuh Aturan', topik: 'Berbagai Aturan di Keluarga dan Sikap Mematuhinya', jp: 36 },
-              { id: 'pp-2-2', judul: 'Bab 2: Aku Berperilaku Pancasila', topik: 'Hubungan Simbol dengan Sila Pancasila', jp: 36 }
-            ],
-            2: [
-              { id: 'pp-2-3', judul: 'Bab 3: Aku dan Teman-Temanku', topik: 'Menghargai Perbedaan Agama, Suku, dan Budaya', jp: 36 },
-              { id: 'pp-2-4', judul: 'Bab 4: Aku Peduli Lingkungan', topik: 'Kerja Sama Merawat Kebersihan Sekolah', jp: 36 }
-            ]
-          },
-          3: {
-            1: [
-              { id: 'pp-3-1', judul: 'Bab 1: Aku Anak Indonesia', topik: 'Identitas Diri, Keluarga, dan Tempat Tinggal sebagai Bagian NKRI', jp: 36 },
-              { id: 'pp-3-2', judul: 'Bab 2: Aku Patuh Aturan', topik: 'Kesepakatan Kelas serta Hak dan Kewajiban di Sekolah', jp: 36 }
-            ],
-            2: [
-              { id: 'pp-3-3', judul: 'Bab 3: Berbeda Itu Indah', topik: 'Kekayaan Suku Bangsa, Bahasa Daerah, dan Budaya Nusantara', jp: 36 },
-              { id: 'pp-3-4', judul: 'Bab 4: Ayo Mengenal Pancasila', topik: 'Makna Sila-Sila Pancasila dan Karakter Teladan', jp: 36 }
-            ]
-          },
-          4: {
-            1: [
-              { id: 'pp-4-1', judul: 'Bab 1: Mengenal Lingkungan Sekitar', topik: 'Identitas Masyarakat, Perangkat Desa/Kelurahan, Keragaman Budaya', jp: 36 },
-              { id: 'pp-4-2', judul: 'Bab 2: Aku Anak yang Disiplin', topik: 'Aturan Tertulis & Tidak Tertulis, Hak & Kewajiban', jp: 36 }
-            ],
-            2: [
-              { id: 'pp-4-3', judul: 'Bab 3: Kerja Sama di Lingkunganku', topik: 'Tradisi Gotong Royong & Bahasa Indonesia Pemersatu', jp: 36 },
-              { id: 'pp-4-4', judul: 'Bab 4: Pancasila dalam Diriku', topik: 'Makna Sila Pancasila & Karakter Perumus Pancasila', jp: 36 }
-            ]
-          },
-          5: {
-            1: [
-              { id: 'pp-5-1', judul: 'Bab 1: Pancasila dalam Kehidupanku', topik: 'Sejarah Kelahiran Pancasila & Kebiasaan Gotong Royong', jp: 36 },
-              { id: 'pp-5-2', judul: 'Bab 2: Norma dalam Kehidupanku', topik: 'Macam-Macam Norma & Musyawarah Mufakat', jp: 36 }
-            ],
-            2: [
-              { id: 'pp-5-3', judul: 'Bab 3: Keragaman Budaya Indonesiaku', topik: 'Pelestarian Budaya Daerah & Toleransi Antarbudaya', jp: 36 },
-              { id: 'pp-5-4', judul: 'Bab 4: Aku dan Lingkungan Sekitarku', topik: 'Karakteristik Wilayah Kabupaten/Kota & Gotong Royong', jp: 36 }
-            ]
-          },
-          6: {
-            1: [
-              { id: 'pp-6-1', judul: 'Bab 1: Belajar Pancasila dengan Menyenangkan', topik: 'Hubungan Nilai-Nilai Pancasila sebagai Satu Kesatuan', jp: 24 },
-              { id: 'pp-6-2', judul: 'Bab 2: Mengamalkan Pancasila untuk Kebahagiaan Bersama', topik: 'Pancasila sebagai Dasar Negara dan Ideologi Negara', jp: 24 },
-              { id: 'pp-6-3', judul: 'Bab 3: Mengenal Norma, Hak, dan Kewajiban', topik: 'Pelaksanaan Norma, Hak & Kewajiban Warga Negara', jp: 24 }
-            ],
-            2: [
-              { id: 'pp-6-4', judul: 'Bab 4: Belajar Bermusyawarah', topik: 'Langkah Bermusyawarah Mufakat & Menghargai Pendapat', jp: 24 },
-              { id: 'pp-6-5', judul: 'Bab 5: Menghormati Perbedaan Budaya dan Agama', topik: 'Toleransi dalam Bingkai Bhinneka Tunggal Ika', jp: 24 },
-              { id: 'pp-6-6', judul: 'Bab 6: Provinsiku Bagian dari Wilayah NKRI', topik: 'Mengenal Provinsi di Indonesia dan Menjaga Keutuhan NKRI', jp: 24 }
-            ]
-          }
+        bab: {
+          1: { 1: [{ id: 'pp1-1', judul: 'Bab 1: Aku Cinta Pancasila', topik: 'Bendera Merah Putih & Garuda Pancasila', jp: 36 }, { id: 'pp1-2', judul: 'Bab 2: Aku Anak yang Patuh Aturan', topik: 'Aturan di Rumah & Sekolah', jp: 36 }], 2: [{ id: 'pp1-3', judul: 'Bab 3: Aku Mengenal Diriku dan Temanku', topik: 'Identitas Diri & Menghormati Teman', jp: 36 }, { id: 'pp1-4', judul: 'Bab 4: Aku Cinta Lingkungan Tempat Tinggalku', topik: 'Gotong Royong di Rumah', jp: 36 }] },
+          2: { 1: [{ id: 'pp2-1', judul: 'Bab 1: Aku Patuh Aturan', topik: 'Aturan Keluarga', jp: 36 }, { id: 'pp2-2', judul: 'Bab 2: Aku Berperilaku Pancasila', topik: 'Simbol & Sila Pancasila', jp: 36 }], 2: [{ id: 'pp2-3', judul: 'Bab 3: Aku dan Teman-Temanku', topik: 'Menghargai Perbedaan Budaya', jp: 36 }, { id: 'pp2-4', judul: 'Bab 4: Aku Peduli Lingkungan', topik: 'Kebersihan Sekolah', jp: 36 }] },
+          3: { 1: [{ id: 'pp3-1', judul: 'Bab 1: Aku Anak Indonesia', topik: 'Identitas sebagai Bagian NKRI', jp: 36 }, { id: 'pp3-2', judul: 'Bab 2: Aku Patuh Aturan', topik: 'Kesepakatan Kelas, Hak & Kewajiban', jp: 36 }], 2: [{ id: 'pp3-3', judul: 'Bab 3: Berbeda Itu Indah', topik: 'Kekayaan Suku & Budaya Nusantara', jp: 36 }, { id: 'pp3-4', judul: 'Bab 4: Ayo Mengenal Pancasila', topik: 'Makna Sila & Tokoh Perumus', jp: 36 }] },
+          4: { 1: [{ id: 'pp4-1', judul: 'Bab 1: Mengenal Lingkungan Sekitar', topik: 'Perangkat Desa & Keragaman Budaya', jp: 36 }, { id: 'pp4-2', judul: 'Bab 2: Aku Anak yang Disiplin', topik: 'Aturan Tertulis/Tidak Tertulis, Hak & Kewajiban', jp: 36 }], 2: [{ id: 'pp4-3', judul: 'Bab 3: Kerja Sama di Lingkunganku', topik: 'Tradisi Gotong Royong & Bahasa Pemersatu', jp: 36 }, { id: 'pp4-4', judul: 'Bab 4: Pancasila dalam Diriku', topik: 'Makna Sila Pancasila dalam Kehidupan', jp: 36 }] },
+          5: { 1: [{ id: 'pp5-1', judul: 'Bab 1: Pancasila dalam Kehidupanku', topik: 'Sejarah Kelahiran Pancasila & Gotong Royong', jp: 36 }, { id: 'pp5-2', judul: 'Bab 2: Norma dalam Kehidupanku', topik: 'Macam Norma & Musyawarah Mufakat', jp: 36 }], 2: [{ id: 'pp5-3', judul: 'Bab 3: Keragaman Budaya Indonesiaku', topik: 'Pelestarian Budaya & Toleransi', jp: 36 }, { id: 'pp5-4', judul: 'Bab 4: Aku dan Lingkungan Sekitarku', topik: 'Karakteristik Wilayah Kabupaten/Kota', jp: 36 }] },
+          6: { 1: [{ id: 'pp6-1', judul: 'Bab 1: Belajar Pancasila dengan Menyenangkan', topik: 'Kesatuan Nilai Pancasila', jp: 24 }, { id: 'pp6-2', judul: 'Bab 2: Mengamalkan Pancasila untuk Kebahagiaan Bersama', topik: 'Dasar & Ideologi Negara', jp: 24 }, { id: 'pp6-3', judul: 'Bab 3: Mengenal Norma, Hak, dan Kewajiban', topik: 'Hak & Kewajiban Warga Negara', jp: 24 }], 2: [{ id: 'pp6-4', judul: 'Bab 4: Belajar Bermusyawarah', topik: 'Musyawarah Mufakat', jp: 24 }, { id: 'pp6-5', judul: 'Bab 5: Menghormati Perbedaan Budaya dan Agama', topik: 'Toleransi Bhinneka Tunggal Ika', jp: 24 }, { id: 'pp6-6', judul: 'Bab 6: Provinsiku Bagian dari Wilayah NKRI', topik: 'Mengenal Provinsi & Keutuhan NKRI', jp: 24 }] }
         }
       },
       bahasa_inggris: {
-        id: 'bahasa_inggris',
-        namaMapel: 'Bahasa Inggris (My Next Words)',
+        id: 'bahasa_inggris', namaMapel: 'Bahasa Inggris (My Next Words)', jpIntraMinggu: 2,
         bukuReferensi: 'Buku Siswa My Next Words Grade 1–6 — SIBI Kemendikbudristek',
-        jpIntraMinggu: 2,
-        jpKoMinggu: 0,
-        cpRingkas: {
-          A: 'Pengenalan kosakata dasar bahasa Inggris melalui lagu, gerakan, sapaan sederhana, warna, angka 1–10, dan benda sekitar.',
-          B: 'Peserta didik menggunakan bahasa Inggris sederhana untuk berinteraksi dalam situasi sosial dan kelas yang lazim.',
-          C: 'Peserta didik memahami dan merespons teks lisan, tulisan, dan visual sederhana dalam bahasa Inggris terkait kehidupan sehari-hari.'
+        cp: {
+          A: 'Kosakata dasar bahasa Inggris melalui lagu, sapaan, warna, dan angka 1–10.',
+          B: 'Interaksi bahasa Inggris sederhana dalam situasi kelas dan aktivitas harian.',
+          C: 'Memahami dan merespons teks sederhana terkait rasa makanan, kesehatan, dan waktu lampau.'
         },
-        babPerKelas: {
-          1: {
-            1: [{ id: 'en-1-1', judul: 'Unit 1–4: Greetings, Self Introduction & Numbers 1–10', topik: 'Good Morning, My Name Is, Numbers 1 to 10', jp: 36 }],
-            2: [{ id: 'en-1-2', judul: 'Unit 5–8: Classroom Objects, Colors, Shapes & Family', topik: 'Books, Colors in Nature, Shapes, Family Members', jp: 36 }]
-          },
-          2: {
-            1: [{ id: 'en-2-1', judul: 'Unit 1–3: Fruits, Likes/Dislikes & Prepositions', topik: 'Apple, Watermelon, In/On/Under', jp: 36 }],
-            2: [{ id: 'en-2-2', judul: 'Unit 4–6: Numbers 11–20, Farm Animals & Family', topik: 'Counting 11–20, Animals, He/She', jp: 36 }]
-          },
-          3: {
-            1: [{ id: 'en-3-1', judul: 'Unit 1–3: Traditional Foods & Daily Meals', topik: 'Mi Aceh, Breakfast, Lunch, Dinner', jp: 36 }],
-            2: [{ id: 'en-3-2', judul: 'Unit 4–6: Hobbies, Days of the Week & School Rooms', topik: 'Swimming, Sunday, Library, Canteen', jp: 36 }]
-          },
-          4: {
-            1: [
-              { id: 'en-4-1', judul: 'Unit 1: What Are You Doing?', topik: 'Present Continuous Tense (-ing) for Daily Activities', jp: 12 },
-              { id: 'en-4-2', judul: 'Unit 2: There Are 67 English Books', topik: 'Numbers 50 to 100 and Counting Items', jp: 12 },
-              { id: 'en-4-3', judul: 'Unit 3: My Living Room Is Beside Kitchen', topik: 'Rooms in a House and Prepositions', jp: 12 }
-            ],
-            2: [
-              { id: 'en-4-4', judul: 'Unit 4: Cici Cooks in the Kitchen', topik: 'Daily Activities at Home (Simple Present)', jp: 12 },
-              { id: 'en-4-5', judul: 'Unit 5: Where Is My Pencil?', topik: 'Things in Bedroom, Living Room, Kitchen', jp: 12 },
-              { id: 'en-4-6', judul: 'Unit 6: The Stove Is in the Kitchen', topik: 'Household Appliances & Transportation', jp: 12 }
-            ]
-          },
-          5: {
-            1: [{ id: 'en-5-1', judul: 'Unit 1–3: Tastes of Food, Quantifiers & Prices', topik: 'Sweet, Sour, Salty, Spicy, Rupiah Prices', jp: 36 }],
-            2: [{ id: 'en-5-2', judul: 'Unit 4–6: Health Problems, Clothes & Parts of Body', topik: 'Stomachache, Skirt, Body Functions', jp: 36 }]
-          },
-          6: {
-            1: [{ id: 'en-6-1', judul: 'Unit 1–3: Past Activities (Simple Past Tense)', topik: 'Regular/Irregular Verbs, Was/Were', jp: 36 }],
-            2: [{ id: 'en-6-2', judul: 'Unit 4–6: Past Feelings, Wh-Questions & Future Dreams', topik: 'Happy, Tired, What Did You Do, Future Goals', jp: 36 }]
-          }
+        bab: {
+          1: { 1: [{ id: 'en1-1', judul: 'Unit 1–4: Greetings & Numbers 1–10', topik: 'Good Morning, My Name Is, Numbers 1–10', jp: 36 }], 2: [{ id: 'en1-2', judul: 'Unit 5–8: Classroom Objects, Colors & Family', topik: 'Books, Colors, Shapes & Family', jp: 36 }] },
+          2: { 1: [{ id: 'en2-1', judul: 'Unit 1–3: Fruits, Likes/Dislikes & Prepositions', topik: 'Fruits & In/On/Under', jp: 36 }], 2: [{ id: 'en2-2', judul: 'Unit 4–6: Numbers 11–20, Farm Animals & Family', topik: 'Counting 11–20 & Farm Animals', jp: 36 }] },
+          3: { 1: [{ id: 'en3-1', judul: 'Unit 1–3: Traditional Foods & Daily Meals', topik: 'Breakfast, Lunch, Dinner', jp: 36 }], 2: [{ id: 'en3-2', judul: 'Unit 4–6: Hobbies, Days & School Rooms', topik: 'Swimming, Sunday, Canteen, Library', jp: 36 }] },
+          4: { 1: [{ id: 'en4-1', judul: 'Unit 1: What Are You Doing?', topik: 'Present Continuous Tense (-ing)', jp: 12 }, { id: 'en4-2', judul: 'Unit 2: There Are 67 English Books', topik: 'Numbers 50 to 100', jp: 12 }, { id: 'en4-3', judul: 'Unit 3: My Living Room Is Beside Kitchen', topik: 'Rooms in a House', jp: 12 }], 2: [{ id: 'en4-4', judul: 'Unit 4: Cici Cooks in the Kitchen', topik: 'Daily Activities at Home', jp: 12 }, { id: 'en4-5', judul: 'Unit 5: Where Is My Pencil?', topik: 'Things in Bedroom & Living Room', jp: 12 }, { id: 'en4-6', judul: 'Unit 6: The Stove Is in the Kitchen', topik: 'Household Appliances & Vehicles', jp: 12 }] },
+          5: { 1: [{ id: 'en5-1', judul: 'Unit 1–3: Tastes of Food, Quantifiers & Prices', topik: 'Sweet, Sour, Salty, Spicy & Rupiah', jp: 36 }], 2: [{ id: 'en5-2', judul: 'Unit 4–6: Health Problems, Clothes & Body Parts', topik: 'Stomachache, Clothes & Body Functions', jp: 36 }] },
+          6: { 1: [{ id: 'en6-1', judul: 'Unit 1–3: Simple Past Tense Activities', topik: 'Yesterday, Last Week, Was/Were', jp: 36 }], 2: [{ id: 'en6-2', judul: 'Unit 4–6: Past Feelings, Wh-Questions & Dreams', topik: 'What Did You Do & Future Goals', jp: 36 }] }
         }
       },
       seni_budaya: {
-        id: 'seni_budaya',
-        namaMapel: 'Seni Budaya (Seni Rupa / Musik / Tari / Teater)',
+        id: 'seni_budaya', namaMapel: 'Seni Budaya (Rupa / Musik / Tari / Teater)', jpIntraMinggu: 3,
         bukuReferensi: 'Buku Panduan Guru Seni Rupa/Musik/Tari SD Edisi Revisi — SIBI Kemendikbudristek',
-        jpIntraMinggu: 3,
-        jpKoMinggu: 1,
-        cpRingkas: {
-          A: 'Peserta didik mengamati, mengenal, dan menuangkan pengalaman kesehariannya secara visual, bunyi, maupun gerak tubuh sederhana dengan penuh kegembiraan.',
-          B: 'Peserta didik mampu mengamati, merekam, dan menuangkan pengalaman kesehariannya secara visual, musikal, dan gerak kreatif.',
-          C: 'Peserta didik mampu menciptakan karya seni rupa, musik, tari, atau teater secara mandiri maupun kolaboratif yang merefleksikan nilai budaya lokal.'
+        cp: {
+          A: 'Mengamati dan menuangkan pengalaman keseharian secara visual, bunyi, dan gerak sederhana.',
+          B: 'Menuangkan pengalaman keseharian secara visual, musikal, dan gerak kreatif.',
+          C: 'Menciptakan karya seni rupa, musik, tari, atau teater secara mandiri maupun kolaboratif.'
         },
-        babPerKelas: {
-          1: {
-            1: [{ id: 'sb-1-1', judul: 'Unit 1–2: Aneka Garis, Warna Primer & Bunyi Alam', topik: 'Bentuk Geometris, Warna Dasar, dan Gerak Tubuh', jp: 54 }],
-            2: [{ id: 'sb-1-2', judul: 'Unit 3–4: Kolase Bahan Alam & Lagu Anak Nusantara', topik: 'Daun Kering, Lagu Daerah, dan Permainan Peran', jp: 54 }]
-          },
-          2: {
-            1: [{ id: 'sb-2-1', judul: 'Unit 1–2: Warna Sekunder, Pola Irama & Gerak Alam', topik: 'Pewarna Alami Tumbuhan & Alat Musik Ritmis', jp: 54 }],
-            2: [{ id: 'sb-2-2', judul: 'Unit 3–4: Karya 3D Kardus Bekas & Pameran Mini', topik: 'Konstruksi 3D dan Apresiasi Karya Teman', jp: 54 }]
-          },
-          3: {
-            1: [{ id: 'sb-3-1', judul: 'Unit 1–2: Warna Komplementer, Tekstur & Notasi Ritmis', topik: 'Ragam Hias Nusantara dan Pola Ketukan', jp: 54 }],
-            2: [{ id: 'sb-3-2', judul: 'Unit 3–4: Seni Cetak Sederhana & Tari Kreasi Kelompok', topik: 'Teknik Cetak Pelepah dan Komposisi Tari', jp: 54 }]
-          },
-          4: {
-            1: [
-              { id: 'sb-4-1', judul: 'Unit 1: Menggambar Sketsa & Perspektif Lingkungan', topik: 'Menggambar Rumah Tetangga & Perspektif Sederhana', jp: 27 },
-              { id: 'sb-4-2', judul: 'Unit 2: Daur Ulang Sampah Plastik & Tangga Nada', topik: 'Karya Seni 3D dari Limbah Plastik & Tangga Nada Diatonis', jp: 27 }
-            ],
-            2: [
-              { id: 'sb-4-3', judul: 'Unit 3: Seni Dekoratif, Grafis Stempel & Tari Daerah', topik: 'Prinsip Keseimbangan Simetris & Seni Grafis', jp: 27 },
-              { id: 'sb-4-4', judul: 'Unit 4: Membuat Wayang Kertas & Pameran Kelas', topik: 'Teater Wayang Kertas & Apresiasi Pameran', jp: 27 }
-            ]
-          },
-          5: {
-            1: [{ id: 'sb-5-1', judul: 'Unit 1–2: Ritme, Makrame, Anyaman & Musik Tradisional', topik: 'Anyaman Daerah dan Alat Musik Melodis/Ritmis', jp: 54 }],
-            2: [{ id: 'sb-5-2', judul: 'Unit 3–4: Ragam Hias Nusantara & Pagelaran Seni', topik: 'Proporsi Gambar dan Naskah Drama Pendek', jp: 54 }]
-          },
-          6: {
-            1: [{ id: 'sb-6-1', judul: 'Unit 1–2: Poster Lingkungan, Makrame & Anyaman Tiga Sumbu', topik: 'Kriya Fungsional Berbasis Kearifan Lokal', jp: 54 }],
-            2: [{ id: 'sb-6-2', judul: 'Unit 3–4: Kriya Daur Ulang & Pagelaran Seni Akhir Jenjang', topik: 'Kolaborasi Musik, Tari, Teater, dan Pameran Kelas 6', jp: 54 }]
-          }
+        bab: {
+          1: { 1: [{ id: 'sb1-1', judul: 'Unit 1–2: Aneka Garis, Warna Primer & Bunyi Alam', topik: 'Bentuk Geometris & Gerak Dasar', jp: 54 }], 2: [{ id: 'sb1-2', judul: 'Unit 3–4: Kolase Bahan Alam & Lagu Nusantara', topik: 'Daun Kering & Lagu Daerah', jp: 54 }] },
+          2: { 1: [{ id: 'sb2-1', judul: 'Unit 1–2: Warna Sekunder & Pola Irama', topik: 'Pewarna Alami & Alat Musik Ritmis', jp: 54 }], 2: [{ id: 'sb2-2', judul: 'Unit 3–4: Karya 3D Kardus Bekas & Pameran Mini', topik: 'Konstruksi 3D Sederhana', jp: 54 }] },
+          3: { 1: [{ id: 'sb3-1', judul: 'Unit 1–2: Warna Komplementer & Notasi Ritmis', topik: 'Ragam Hias Nusantara', jp: 54 }], 2: [{ id: 'sb3-2', judul: 'Unit 3–4: Seni Cetak & Tari Kreasi Kelompok', topik: 'Teknik Cetak Pelepah & Tari', jp: 54 }] },
+          4: { 1: [{ id: 'sb4-1', judul: 'Unit 1: Menggambar Sketsa & Perspektif Lingkungan', topik: 'Menggambar Rumah & Perspektif', jp: 27 }, { id: 'sb4-2', judul: 'Unit 2: Daur Ulang Sampah Plastik & Tangga Nada', topik: 'Karya 3D Limbah Plastik', jp: 27 }], 2: [{ id: 'sb4-3', judul: 'Unit 3: Seni Dekoratif, Grafis Stempel & Tari Daerah', topik: 'Keseimbangan Simetris & Stempel', jp: 27 }, { id: 'sb4-4', judul: 'Unit 4: Membuat Wayang Kertas & Pameran Kelas', topik: 'Wayang Kertas & Apresiasi Karya', jp: 27 }] },
+          5: { 1: [{ id: 'sb5-1', judul: 'Unit 1–2: Makrame, Anyaman & Musik Tradisional', topik: 'Anyaman Daerah & Alat Musik', jp: 54 }], 2: [{ id: 'sb5-2', judul: 'Unit 3–4: Ragam Hias Nusantara & Pagelaran Seni', topik: 'Proporsi Gambar & Drama Pendek', jp: 54 }] },
+          6: { 1: [{ id: 'sb6-1', judul: 'Unit 1–2: Poster Lingkungan & Anyaman Tiga Sumbu', topik: 'Kriya Fungsional Kearifan Lokal', jp: 54 }], 2: [{ id: 'sb6-2', judul: 'Unit 3–4: Kriya Daur Ulang & Pagelaran Akhir Jenjang', topik: 'Kolaborasi Seni Kelas 6', jp: 54 }] }
         }
       },
       mulok_sunda: {
-        id: 'mulok_sunda',
-        namaMapel: 'Mulok Wajib Jabar: Bahasa Sunda',
-        bukuReferensi: 'Buku Pangrumat Basa Sunda / Rancagé Diajar Basa Sunda Kelas 1–6 (Kurikulum Merdeka Disdik Jawa Barat)',
-        jpIntraMinggu: 2,
-        jpKoMinggu: 0,
-        cpRingkas: {
-          A: 'Peserta didik mampu menyimak, mengucapkan, dan memahami kosakata dasar basa Sunda tentang diri sendiri, keluarga, serta menerapkan tatakrama basa Sunda sederhana.',
-          B: 'Peserta didik mampu memahami isi teks narasi, pupuh, sajak, serta carita pondok sederhana dina basa Sunda, sarta mampuh nyarita jeung nulis kalimah sederhana.',
-          C: 'Peserta didik mampu menganalisis teks biantara (pidato), dongéng/carita budaya Sunda, aksara Sunda dasar, sarta ngedalkeun pamadegan dina basa Sunda anu merenah.'
+        id: 'mulok_sunda', namaMapel: 'Mulok Wajib Jabar: Bahasa Sunda', jpIntraMinggu: 2,
+        bukuReferensi: 'Buku Pangrumat Basa Sunda / Rancagé Diajar Basa Sunda Kelas 1–6 (Disdik Jawa Barat)',
+        cp: {
+          A: 'Menyimak, mengucapkan, dan memahami kosakata dasar basa Sunda serta tatakrama sederhana.',
+          B: 'Memahami isi teks narasi, pupuh, sajak, sarta carita pondok dina basa Sunda.',
+          C: 'Menganalisis teks biantara (pidato), dongéng budaya Sunda, jeung aksara Sunda dasar.'
         },
-        babPerKelas: {
-          1: {
-            1: [
-              { id: 'su-1-1', judul: 'Pangajaran 1–2: Ngarawat Diri & Pangaresep', topik: 'Ngaran Anggota Badan, Kakawihan & Kaulinan Barudak Lembur', jp: 18 },
-              { id: 'su-1-2', judul: 'Pangajaran 3–4: Kagiatan Sapopoé & Kulawarga Kuring', topik: 'Tatakrama ka Kolot & Ngaran Anggota Kulawarga', jp: 18 }
-            ],
-            2: [
-              { id: 'su-1-3', judul: 'Pangajaran 5–6: Pangalaman & Lingkungan Sabudeureun', topik: 'Kabersihan Imah, Buruan Sakola & Tutuwuhan', jp: 18 },
-              { id: 'su-1-4', judul: 'Pangajaran 7–8: Sato, Tutuwuhan & Kajadian Alam', topik: 'Sasatoan Ingon-ingon jeung Kaéndahan Alam Sunda', jp: 18 }
-            ]
-          },
-          2: {
-            1: [
-              { id: 'su-2-1', judul: 'Pangajaran 1–2: Hirup Rukun & Kaulinan Tradisional Sunda', topik: 'Silih Asah Silih Asih Silih Asuh, Oray-orayan, Cingciripit', jp: 18 },
-              { id: 'su-2-2', judul: 'Pangajaran 3–4: Pancén Sapopoé & Sakola Kuring', topik: 'Disiplin Waktu jeung Tata Tertib Sakola', jp: 18 }
-            ],
-            2: [
-              { id: 'su-2-3', judul: 'Pangajaran 5–6: Hirup Berseka & Ngahemat Cai', topik: 'Kadaharan Séhat Tradisional Sunda jeung Mangpaat Cai Walungan', jp: 18 },
-              { id: 'su-2-4', judul: 'Pangajaran 7–8: Miara Sato & Kasalametan di Jalan', topik: 'Ngaran Anak Sasatoan jeung Aturan Kasalametan', jp: 18 }
-            ]
-          },
-          3: {
-            1: [
-              { id: 'su-3-1', judul: 'Pangajaran 1: Mikanyaah Sasatoan jeung Tutuwuhan', topik: 'Dongéng Sasatoan (Sakadang Kuya jeung Sakadang Monyét)', jp: 12 },
-              { id: 'su-3-2', judul: 'Pangajaran 2: Pangalaman anu Matak Resep', topik: 'Nulis Carita Pangalaman Ulin ka Lembur / Kebon', jp: 12 },
-              { id: 'su-3-3', judul: 'Pangajaran 3: Usum-usuman jeung Cuaca', topik: 'Usum Halodo jeung Usum Ngijih di Tatar Sunda', jp: 12 }
-            ],
-            2: [
-              { id: 'su-3-4', judul: 'Pangajaran 4: Gotong Royong di Lembur', topik: 'Tradisi Sabilulungan, Kerja Bakti, jeung Babasan Sederhana', jp: 12 },
-              { id: 'su-3-5', judul: 'Pangajaran 5: Kaulinan Urang Lembur', topik: 'Téks Prosedur Kaulinan Tradisional Sunda', jp: 12 },
-              { id: 'su-3-6', judul: 'Pangajaran 6: Ngahemat Énergi', topik: 'Pupuh Pucung jeung Nasihat Ngahemat Listrik/Cai', jp: 12 }
-            ]
-          },
-          4: {
-            1: [
-              { id: 'su-4-1', judul: 'Pangajaran 1: Éndahna Silih Mikanyaah', topik: 'Pupuh Kinanti, Kecap Rajékan, jeung Sikep Silih Hormat', jp: 12 },
-              { id: 'su-4-2', judul: 'Pangajaran 2: Salawasna Hémat Énergi', topik: 'Téks Paguneman (Percakapan) ngeunaan Ngahemat Énergi', jp: 12 },
-              { id: 'su-4-3', judul: 'Pangajaran 3: Paduli ka Makhluk Hirup', topik: 'Téks Déskripsi Tutuwuhan Khas Jawa Barat jeung Sasatoan', jp: 12 }
-            ],
-            2: [
-              { id: 'su-4-4', judul: 'Pangajaran 4: Rupa-rupa Pakasaban', topik: 'Pakasaban Masyarakat Padesaan (Patani, Padagang, Guru)', jp: 12 },
-              { id: 'su-4-5', judul: 'Pangajaran 5: Pahlawan Kuring', topik: 'Carita Kapahlawanan Jawa Barat (Raden Dewi Sartika, Otto Iskandardinata)', jp: 12 },
-              { id: 'su-4-6', judul: 'Pangajaran 6: Cita-citaku & Sasakala Daerah Jabar', topik: 'Sajak Sunda ngeunaan Cita-cita jeung Legenda Daerah', jp: 12 }
-            ]
-          },
-          5: {
-            1: [
-              { id: 'su-5-1', judul: 'Pangajaran 1: Kaulinan Barudak', topik: 'Téks Eksposisi Kaulinan Barudak Sunda jeung Kalimah Aktif/Pasif', jp: 12 },
-              { id: 'su-5-2', judul: 'Pangajaran 2: Kajadian dina Kahirupan', topik: 'Kawih Sunda (Tanah Sunda), Paribasa, jeung Rarangken Hareup', jp: 12 },
-              { id: 'su-5-3', judul: 'Pangajaran 3: Hirup Sauyunan', topik: 'Pupuh Magatru & Undak-Usuk Basa Sunda', jp: 12 }
-            ],
-            2: [
-              { id: 'su-5-4', judul: 'Pangajaran 4: Séhat Téh Penting', topik: 'Carita Pondok (Carpon) Barudak & Kadaharan Tradisional Sunda', jp: 12 },
-              { id: 'su-5-5', judul: 'Pangajaran 5: Reueus Jadi Urang Sunda', topik: 'Kasenian Daerah Jawa Barat (Angklung, Degung) & Aksara Sunda Dasar', jp: 12 },
-              { id: 'su-5-6', judul: 'Pangajaran 6: Ngaraksa Lingkungan Alam', topik: 'Sajak Lingkungan Hidup & Maca/Nulis Aksara Sunda', jp: 12 }
-            ]
-          },
-          6: {
-            1: [
-              { id: 'su-6-1', judul: 'Pangajaran 1: Nyalametkeun Makhluk Hirup', topik: 'Téks Laporan Hasil Pengamatan Lingkungan dina Basa Sunda', jp: 12 },
-              { id: 'su-6-2', judul: 'Pangajaran 2: Sabilulungan (Persatuan)', topik: 'Babasan jeung Paribasa Sunda ngeunaan Gotong Royong', jp: 12 },
-              { id: 'su-6-3', judul: 'Pangajaran 3: Tokoh jeung Penemu', topik: 'Téks Biografi Tokoh Sunda/Nasional', jp: 12 }
-            ],
-            2: [
-              { id: 'su-6-4', judul: 'Pangajaran 4: Globalisasi jeung Budaya Lokal', topik: 'Ngamumulé Basa Sunda di Era Digital', jp: 12 },
-              { id: 'su-6-5', judul: 'Pangajaran 5: Wirausaha', topik: 'Formulir, Kuitansi & Iklan Produk Khas Jawa Barat dina Basa Sunda', jp: 12 },
-              { id: 'su-6-6', judul: 'Pangajaran 6: Biantara Paturay Tineung', topik: 'Naskah Biantara Perpisahan Kelas 6 & Aksara Sunda Lanjutan', jp: 12 }
-            ]
-          }
+        bab: {
+          1: { 1: [{ id: 'su1-1', judul: 'Pangajaran 1–2: Ngarawat Diri & Pangaresep', topik: 'Anggota Badan & Kaulinan Barudak Lembur', jp: 18 }, { id: 'su1-2', judul: 'Pangajaran 3–4: Kagiatan Sapopoé & Kulawarga', topik: 'Tatakrama ka Kolot & Anggota Kulawarga', jp: 18 }], 2: [{ id: 'su1-3', judul: 'Pangajaran 5–6: Pangalaman & Lingkungan Sabudeureun', topik: 'Kabersihan Imah & Sakola', jp: 18 }, { id: 'su1-4', judul: 'Pangajaran 7–8: Sato, Tutuwuhan & Kajadian Alam', topik: 'Sasatoan & Kaéndahan Alam Sunda', jp: 18 }] },
+          2: { 1: [{ id: 'su2-1', judul: 'Pangajaran 1–2: Hirup Rukun & Kaulinan Tradisional', topik: 'Silih Asah Silih Asih Silih Asuh, Oray-orayan', jp: 18 }, { id: 'su2-2', judul: 'Pangajaran 3–4: Pancén Sapopoé & Sakola Kuring', topik: 'Disiplin Waktu & Tata Tertib', jp: 18 }], 2: [{ id: 'su2-3', judul: 'Pangajaran 5–6: Hirup Berseka & Ngahemat Cai', topik: 'Kadaharan Séhat Sunda & Cai Walungan', jp: 18 }, { id: 'su2-4', judul: 'Pangajaran 7–8: Miara Sato & Kasalametan di Jalan', topik: 'Ngaran Anak Sasatoan', jp: 18 }] },
+          3: { 1: [{ id: 'su3-1', judul: 'Pangajaran 1: Mikanyaah Sasatoan jeung Tutuwuhan', topik: 'Dongéng Sakadang Kuya jeung Monyét', jp: 12 }, { id: 'su3-2', judul: 'Pangajaran 2: Pangalaman anu Matak Resep', topik: 'Carita Pangalaman di Lembur', jp: 12 }, { id: 'su3-3', judul: 'Pangajaran 3: Usum-usuman jeung Cuaca', topik: 'Usum Halodo & Usum Ngijih', jp: 12 }], 2: [{ id: 'su3-4', judul: 'Pangajaran 4: Gotong Royong di Lembur', topik: 'Tradisi Sabilulungan', jp: 12 }, { id: 'su3-5', judul: 'Pangajaran 5: Kaulinan Urang Lembur', topik: 'Téks Prosedur Kaulinan Sunda', jp: 12 }, { id: 'su3-6', judul: 'Pangajaran 6: Ngahemat Énergi', topik: 'Pupuh Pucung Ngahemat Listrik/Cai', jp: 12 }] },
+          4: { 1: [{ id: 'su4-1', judul: 'Pangajaran 1: Éndahna Silih Mikanyaah', topik: 'Pupuh Kinanti & Kecap Rajékan', jp: 12 }, { id: 'su4-2', judul: 'Pangajaran 2: Salawasna Hémat Énergi', topik: 'Paguneman Ngahemat Énergi', jp: 12 }, { id: 'su4-3', judul: 'Pangajaran 3: Paduli ka Makhluk Hirup', topik: 'Téks Déskripsi Tutuwuhan Jabar', jp: 12 }], 2: [{ id: 'su4-4', judul: 'Pangajaran 4: Rupa-rupa Pakasaban', topik: 'Patani, Padagang, Guru di Padesaan', jp: 12 }, { id: 'su4-5', judul: 'Pangajaran 5: Pahlawan Kuring', topik: 'Raden Dewi Sartika & Otto Iskandardinata', jp: 12 }, { id: 'su4-6', judul: 'Pangajaran 6: Cita-citaku & Sasakala Jabar', topik: 'Sajak Sunda & Legenda Daerah', jp: 12 }] },
+          5: { 1: [{ id: 'su5-1', judul: 'Pangajaran 1: Kaulinan Barudak', topik: 'Téks Eksposisi Kaulinan Sunda', jp: 12 }, { id: 'su5-2', judul: 'Pangajaran 2: Kajadian dina Kahirupan', topik: 'Kawih Tanah Sunda & Paribasa', jp: 12 }, { id: 'su5-3', judul: 'Pangajaran 3: Hirup Sauyunan', topik: 'Pupuh Magatru & Undak-Usuk Basa', jp: 12 }], 2: [{ id: 'su5-4', judul: 'Pangajaran 4: Séhat Téh Penting', topik: 'Carpon & Kadaharan Tradisional', jp: 12 }, { id: 'su5-5', judul: 'Pangajaran 5: Reueus Jadi Urang Sunda', topik: 'Angklung, Degung & Aksara Sunda Dasar', jp: 12 }, { id: 'su5-6', judul: 'Pangajaran 6: Ngaraksa Lingkungan Alam', topik: 'Sajak Lingkungan & Aksara Sunda', jp: 12 }] },
+          6: { 1: [{ id: 'su6-1', judul: 'Pangajaran 1: Nyalametkeun Makhluk Hirup', topik: 'Laporan Pengamatan dina Basa Sunda', jp: 12 }, { id: 'su6-2', judul: 'Pangajaran 2: Sabilulungan (Persatuan)', topik: 'Babasan & Paribasa Gotong Royong', jp: 12 }, { id: 'su6-3', judul: 'Pangajaran 3: Tokoh jeung Penemu', topik: 'Biografi Tokoh Sunda/Nasional', jp: 12 }], 2: [{ id: 'su6-4', judul: 'Pangajaran 4: Globalisasi jeung Budaya Lokal', topik: 'Ngamumulé Basa Sunda', jp: 12 }, { id: 'su6-5', judul: 'Pangajaran 5: Wirausaha', topik: 'Iklan Produk Khas Jawa Barat', jp: 12 }, { id: 'su6-6', judul: 'Pangajaran 6: Biantara Paturay Tineung', topik: 'Pidato Perpisahan Kelas 6', jp: 12 }] }
         }
       },
       mulok_kka: {
-        id: 'mulok_kka',
-        namaMapel: 'Mulok Pilihan: KKA (Koding & Kecerdasan Artifisial)',
-        bukuReferensi: 'Panduan Mata Pelajaran Pilihan Koding dan Kecerdasan Artifisial (KKA) SD Fase C (Kelas 5 & 6) — Kemendikdasmen',
-        jpIntraMinggu: 2,
-        jpKoMinggu: 0,
-        cpRingkas: {
-          A: 'Mata pelajaran pilihan KKA diperuntukkan khusus bagi Fase C (Kelas 5 dan Kelas 6).',
-          B: 'Mata pelajaran pilihan KKA diperuntukkan khusus bagi Fase C (Kelas 5 dan Kelas 6).',
-          C: 'Peserta didik mampu menerapkan berpikir komputasional (dekomposisi, pengenalan pola, abstraksi, algoritma), menyusun program visual berbasis blok, memahami cara kerja dasar Kecerdasan Artifisial (KA), serta menerapkan etika digital.'
+        id: 'mulok_kka', namaMapel: 'Mulok Pilihan: KKA (Koding & Kecerdasan Artifisial)', jpIntraMinggu: 2,
+        bukuReferensi: 'Panduan Mata Pelajaran Pilihan Koding & Kecerdasan Artifisial (KKA) SD Fase C (Kelas 5 & 6)',
+        cp: {
+          A: 'Mulok Pilihan KKA diperuntukkan khusus bagi Fase C (Kelas 5 dan Kelas 6).',
+          B: 'Mulok Pilihan KKA diperuntukkan khusus bagi Fase C (Kelas 5 dan Kelas 6).',
+          C: 'Menerapkan berpikir komputasional, menyusun program visual berbasis blok, memahami cara kerja dasar Kecerdasan Artifisial (KA), serta etika digital.'
         },
-        babPerKelas: {
-          5: {
-            1: [
-              { id: 'kka-5-1', judul: 'Bab 1: Berpikir Komputasional dalam Kehidupan Sehari-hari', topik: 'Dekomposisi Masalah, Pengenalan Pola, Abstraksi, dan Algoritma Urutan', jp: 18 },
-              { id: 'kka-5-2', judul: 'Bab 2: Logika Pemrograman Visual Dasar (Block Coding)', topik: 'Antarmuka Koding Blok (Scratch/Blockly), Gerakan, Loop, dan Percabangan', jp: 18 }
-            ],
-            2: [
-              { id: 'kka-5-3', judul: 'Bab 3: Mengenal Kecerdasan Artifisial (KA) di Sekitar Kita', topik: 'Perbedaan Kecerdasan Manusia vs Mesin & Cara Mesin Belajar dari Data', jp: 18 },
-              { id: 'kka-5-4', judul: 'Bab 4: Etika Digital, Keamanan Data & Literasi KA', topik: 'Menjaga Data Pribadi, Mengenali Hoaks, dan Teknologi Bijak', jp: 18 }
-            ]
-          },
-          6: {
-            1: [
-              { id: 'kka-6-1', judul: 'Bab 1: Algoritma Lanjutan, Variabel & Pemecahan Masalah', topik: 'Penggunaan Variabel, Kondisi Majemuk (If-Then-Else), dan Debugging', jp: 18 },
-              { id: 'kka-6-2', judul: 'Bab 2: Proyek Animasi & Gim Edukatif Konteks Lokal', topik: 'Merancang Cerita Interaktif Bertema Lingkungan Pedesaan & Budaya Sunda', jp: 18 }
-            ],
-            2: [
-              { id: 'kka-6-3', judul: 'Bab 3: Klasifikasi Data & Cara Kerja Mesin Pintar', topik: 'Melatih Model Pengenalan Gambar/Suara Sederhana & Bias Data', jp: 18 },
-              { id: 'kka-6-4', judul: 'Bab 4: Pemanfaatan KA Generatif Secara Etis & Proyek Akhir', topik: 'Menyusun Perintah (Prompt) yang Baik & Pameran Karya Digital Kelas 6', jp: 18 }
-            ]
-          }
+        bab: {
+          1: { 1: [{ id: 'kka-k1', judul: 'Khusus Kelas 5 & 6 (Silakan pilih Kelas 5 atau 6)', topik: 'Berpikir Komputasional Dasar (Unplugged)', jp: 18 }], 2: [{ id: 'kka-k1b', judul: 'Khusus Kelas 5 & 6', topik: 'Logika Urutan Sederhana', jp: 18 }] },
+          2: { 1: [{ id: 'kka-k2', judul: 'Khusus Kelas 5 & 6 (Silakan pilih Kelas 5 atau 6)', topik: 'Berpikir Komputasional Dasar (Unplugged)', jp: 18 }], 2: [{ id: 'kka-k2b', judul: 'Khusus Kelas 5 & 6', topik: 'Logika Pola Sederhana', jp: 18 }] },
+          3: { 1: [{ id: 'kka-k3', judul: 'Khusus Kelas 5 & 6 (Silakan pilih Kelas 5 atau 6)', topik: 'Berpikir Komputasional Dasar (Unplugged)', jp: 18 }], 2: [{ id: 'kka-k3b', judul: 'Khusus Kelas 5 & 6', topik: 'Dekomposisi Masalah Sederhana', jp: 18 }] },
+          4: { 1: [{ id: 'kka-k4', judul: 'Khusus Kelas 5 & 6 (Silakan pilih Kelas 5 atau 6)', topik: 'Berpikir Komputasional Dasar (Unplugged)', jp: 18 }], 2: [{ id: 'kka-k4b', judul: 'Khusus Kelas 5 & 6', topik: 'Algoritma Langkah demi Langkah', jp: 18 }] },
+          5: { 1: [{ id: 'kka5-1', judul: 'Bab 1: Berpikir Komputasional dalam Kehidupan Sehari-hari', topik: 'Dekomposisi, Pengenalan Pola, Abstraksi & Algoritma', jp: 18 }, { id: 'kka5-2', judul: 'Bab 2: Logika Pemrograman Visual Dasar (Block Coding)', topik: 'Scratch/Blockly, Gerakan, Loop & Percabangan', jp: 18 }], 2: [{ id: 'kka5-3', judul: 'Bab 3: Mengenal Kecerdasan Artifisial (KA) di Sekitar Kita', topik: 'Kecerdasan Manusia vs Mesin & Cara Mesin Belajar', jp: 18 }, { id: 'kka5-4', judul: 'Bab 4: Etika Digital, Keamanan Data & Literasi KA', topik: 'Menjaga Data Pribadi & Mengenali Hoaks', jp: 18 }] },
+          6: { 1: [{ id: 'kka6-1', judul: 'Bab 1: Algoritma Lanjutan, Variabel & Debugging', topik: 'Variabel & Kondisi Majemuk (If-Then-Else)', jp: 18 }, { id: 'kka6-2', judul: 'Bab 2: Proyek Animasi & Gim Edukatif Konteks Lokal', topik: 'Cerita Interaktif Bertema Lingkungan & Budaya Sunda', jp: 18 }], 2: [{ id: 'kka6-3', judul: 'Bab 3: Klasifikasi Data & Cara Kerja Mesin Pintar', topik: 'Melatih Model Gambar/Suara & Bias Data', jp: 18 }, { id: 'kka6-4', judul: 'Bab 4: Pemanfaatan KA Generatif Secara Etis & Proyek Akhir', topik: 'Menyusun Prompt Baik & Pameran Karya Digital', jp: 18 }] }
         }
       }
     };
 
-    function getChaptersForClass(mapelId, kelas, semester) {
-      const subject = CURRICULUM_DATA[mapelId] || CURRICULUM_DATA.bahasa_indonesia;
-      if (subject.babPerKelas[kelas] && subject.babPerKelas[kelas][semester]) {
-        return subject.babPerKelas[kelas][semester];
-      }
-      if (mapelId === 'ipas' && kelas <= 2) {
-        return [{ id: `ipas-fase-a-${kelas}-${semester}`, judul: `Integrasi IPAS Fase A (Kelas ${kelas})`, topik: 'Pengamatan Pancaindra, Lingkungan Rumah & Sekolah', jp: 20 }];
-      }
-      if (mapelId === 'mulok_kka' && kelas <= 4) {
-        return [{ id: `kka-fase-c-${kelas}-${semester}`, judul: `Mulok Pilihan KKA Khusus Kelas 5 & 6 (Silakan pilih Kelas 5 atau 6)`, topik: 'Berpikir Komputasional Dasar (Unplugged)', jp: 18 }];
-      }
-      const fallbackKelas = Object.keys(subject.babPerKelas).map(Number)[0] || 4;
-      return subject.babPerKelas[fallbackKelas][semester] || [];
-    }
-
-    const DIMENSI_PROFIL_LULUSAN = [
-      'Keimanan dan Ketakwaan terhadap Tuhan YME',
-      'Kewargaan',
-      'Penalaran Kritis',
-      'Kreativitas',
-      'Kolaborasi',
-      'Kemandirian',
-      'Kesehatan',
-      'Komunikasi'
-    ];
-
-    function generateTeachingDocument(moduleType, params, school) {
-      const subject = CURRICULUM_DATA[params.mapelId] || CURRICULUM_DATA.ipas;
-      const chapters = getChaptersForClass(params.mapelId, params.kelas, params.semester);
-      const activeBab = chapters.find((b) => b.id === params.babId) || chapters[0];
-      const cpText = subject.cpRingkas[params.fase] || subject.cpRingkas.B;
-      const jpNumber = parseInt(params.alokasiWaktu, 10) || 2;
-      const totalMinutes = jpNumber * 35;
-      const pendahuluanMin = Math.round(totalMinutes * 0.15);
-      const intiMin = Math.round(totalMinutes * 0.70);
-      const penutupMin = totalMinutes - pendahuluanMin - intiMin;
-      const topikFokus = params.topikKustom?.trim() ? params.topikKustom.trim() : activeBab.topik;
-      const jadwalMapel = params.jadwalAktif || DEFAULT_JADWAL_PELAJARAN[params.mapelId] || { hari1: 'Senin', jam1: '07.30 – 08.40', jp1: 2, hari2: '-', jam2: '-', jp2: 0 };
-      const kaldikSmt = KALDIK_JABAR[params.semester] || KALDIK_JABAR[1];
-      const jadwalTeks = jadwalMapel.hari2 && jadwalMapel.hari2 !== '-'
-        ? `${jadwalMapel.hari1} (${jadwalMapel.jam1} • ${jadwalMapel.jp1 || 3} JP) & ${jadwalMapel.hari2} (${jadwalMapel.jam2} • ${jadwalMapel.jp2 || 2} JP)`
-        : `${jadwalMapel.hari1} (${jadwalMapel.jam1} • ${jadwalMapel.jp1 || subject.jpIntraMinggu} JP)`;
-
-      if (moduleType === 'modul_ajar') {
-        return {
-          title: 'MODUL AJAR PEMBELAJARAN MENDALAM (DEEP LEARNING)',
-          subtitle: `${subject.namaMapel} • Kelas ${params.kelas} (Fase ${params.fase}) • Semester ${params.semester}`,
-          badge: 'Permendikdasmen No. 13/2025 & No. 1/2026',
-          meta: [
-            { label: 'Satuan Pendidikan', value: school.namaSekolah },
-            { label: 'Tahun Ajaran', value: `${school.tahunAjaran} (Kaldik Disdik Jabar)` },
-            { label: 'Mata Pelajaran', value: subject.namaMapel },
-            { label: 'Kelas / Fase', value: `Kelas ${params.kelas} / Fase ${params.fase}` },
-            { label: 'Bab / Materi Pokok', value: activeBab.judul },
-            { label: 'Alokasi Waktu', value: `${params.alokasiWaktu} (${totalMinutes} Menit)` },
-            { label: 'Jadwal Pelajaran', value: jadwalTeks },
-            { label: 'Pertemuan / Tanggal', value: `Pertemuan ke-${params.pertemuanKe || 1} (${params.tanggalPelaksanaan || kaldikSmt.awalMasuk})` },
-            { label: 'Model Pedagogis', value: `${params.modelPedagogis} (Deep Learning)` },
-            { label: 'Guru Pengampu', value: params.guruPengampu || '................................' }
-          ],
-          sections: [
-            {
-              heading: 'I. IDENTIFIKASI & KESIAPAN PEMBELAJARAN',
-              blocks: [
-                { sub: 'A. Kesiapan Peserta Didik & Konteks Lokal', content: `Peserta didik kelas ${params.kelas} berada pada tahap operasional konkret dengan ketertarikan tinggi pada aktivitas eksploratif. Pembelajaran dirancang kontekstual berbasis: ${params.konteksLokal}` },
-                { sub: 'B. Karakteristik Materi Pelajaran', content: `Materi "${activeBab.judul}" dengan fokus ${topikFokus} mencakup pengetahuan faktual, konseptual, dan prosedural yang dapat diamati langsung di lingkungan sekolah.` },
-                { sub: 'C. Dimensi Profil Lulusan (Permendikdasmen No. 13 Tahun 2025)', list: params.dimensiProfilLulusan.map((d) => `${d}: Diwujudkan melalui kolaborasi penyelidikan kelompok, diskusi bermakna, dan refleksi tanggung jawab.`) }
-              ]
-            },
-            {
-              heading: 'II. DESAIN PEMBELAJARAN MENDALAM',
-              blocks: [
-                { sub: 'A. Capaian Pembelajaran (Kepka BSKAP No. 046/H/KR/2025)', content: cpText },
-                {
-                  sub: 'B. Tujuan Pembelajaran (TP) & Indikator Ketercapaian (IKTP)',
-                  list: [
-                    `Melalui pengamatan fenomena di ${school.namaSekolah}, peserta didik mampu mengidentifikasi konsep utama pada materi ${topikFokus} dengan tepat (Memahami).`,
-                    `Melalui kegiatan ${params.modelPedagogis} berkelompok, peserta didik mampu menerapkan konsep ${topikFokus} untuk memecahkan studi kasus kontekstual secara kolaboratif (Mengaplikasi).`,
-                    `Melalui jurnal refleksi terbimbing, peserta didik mampu menyimpulkan manfaat pembelajaran bagi kehidupan sehari-hari dengan percaya diri (Merefleksi).`
-                  ]
-                }
-              ]
-            },
-            {
-              heading: 'III. PENGALAMAN BELAJAR (MINDFUL, MEANINGFUL, JOYFUL)',
-              timeline: [
-                {
-                  phase: `A. Kegiatan Awal (${pendahuluanMin} Menit)`,
-                  tags: ['Berkesadaran (Mindful)', 'Menggembirakan (Joyful)'],
-                  steps: [
-                    'Guru membuka kelas dengan salam hangat, doa bersama, dan teknik pernapasan sadar (STOP sejenak).',
-                    `Apersepsi Kontekstual: Guru mengaitkan materi "${activeBab.judul}" pada kejadian nyata di ${params.konteksLokal.slice(0, 95)}...`,
-                    'Ice breaking singkat dan penyampaian tujuan belajar ramah anak.'
-                  ]
-                },
-                {
-                  phase: `B. Kegiatan Inti (${intiMin} Menit) — Siklus Pembelajaran Mendalam`,
-                  tags: ['Memahami', 'Mengaplikasi', 'Merefleksi', 'Bermakna (Meaningful)'],
-                  steps: [
-                    `1. Tahap MEMAHAMI: Peserta didik mengamati objek nyata/ilustrasi terkait ${topikFokus} dan menjawab pertanyaan pemantik tingkat tinggi.`,
-                    `2. Tahap MENGAPLIKASI (${params.modelPedagogis}): Dalam kelompok, peserta didik mengerjakan tantangan pada LKPD dengan memanfaatkan contoh konkret dari lingkungan sekitar ${school.namaSekolah}, lalu mempresentasikan hasilnya.`,
-                    '3. Tahap MEREFLEKSI: Peserta didik menyimpulkan pemahaman baru dan menuliskan satu komitmen tindakan nyata di rumah atau sekolah.'
-                  ]
-                },
-                {
-                  phase: `C. Kegiatan Penutup (${penutupMin} Menit)`,
-                  tags: ['Berkesadaran (Mindful)', 'Menggembirakan (Joyful)'],
-                  steps: [
-                    'Simpulan esensial bersama guru, umpan balik apresiatif, doa penutup, dan salam.'
-                  ]
-                }
-              ]
-            },
-            {
-              heading: 'IV. ASESMEN PEMBELAJARAN',
-              blocks: [
-                { sub: '1. Asesmen Awal (Diagnostik)', content: 'Tanya jawab pemantik di awal pembelajaran untuk memetakan kesiapan belajar siswa.' },
-                { sub: '2. Asesmen Proses (Formatif)', content: 'Observasi keaktifan diskusi kelompok dan ketepatan pengerjaan LKPD.' },
-                { sub: '3. Asesmen Akhir (Sumatif)', content: 'Tes tertulis berbasis konteks lokal dan penilaian produk karya siswa.' }
-              ]
-            }
-          ]
-        };
-      }
-
-      return {
-        title: 'RENCANA PELAKSANAAN PEMBELAJARAN (RPP DEEP LEARNING)',
-        subtitle: `Format Ramping Standar Proses 2026 • ${subject.namaMapel} • Kelas ${params.kelas} (Fase ${params.fase})`,
-        badge: 'Permendikdasmen RI Nomor 1 Tahun 2026',
-        meta: [
-          { label: 'Satuan Pendidikan', value: school.namaSekolah },
-          { label: 'Mata Pelajaran', value: subject.namaMapel },
-          { label: 'Kelas / Semester', value: `Kelas ${params.kelas} (Fase ${params.fase}) / Semester ${params.semester}` },
-          { label: 'Hari / Tanggal', value: `${jadwalMapel.hari1}, ${params.tanggalPelaksanaan || kaldikSmt.awalMasuk} (Pertemuan ke-${params.pertemuanKe || 1})` },
-          { label: 'Jam Pelajaran', value: `${jadwalMapel.jam1} • ${params.alokasiWaktu} (${totalMinutes} Menit)` },
-          { label: 'Materi Pokok', value: `${activeBab.judul} (${topikFokus})` },
-          { label: 'Guru Kelas', value: params.guruPengampu || '................................' }
-        ],
-        sections: [
-          {
-            heading: '1. TUJUAN PEMBELAJARAN (KOMPONEN WAJIB I)',
-            blocks: [
-              { sub: 'Rumusan Tujuan Pembelajaran Operasional', content: `Setelah mengikuti pembelajaran berkesadaran, bermakna, dan menggembirakan pada materi ${activeBab.judul} (${topikFokus}), peserta didik kelas ${params.kelas} mampu menganalisis konsep inti serta menerapkannya dalam pemecahan masalah sederhana.` },
-              { sub: 'Fokus Dimensi Profil Lulusan', content: params.dimensiProfilLulusan.join(' • ') }
-            ]
-          },
-          {
-            heading: '2. LANGKAH-LANGKAH PENGALAMAN BELAJAR (KOMPONEN WAJIB II)',
-            timeline: [
-              { phase: `Pendahuluan (${pendahuluanMin} Menit)`, tags: ['Mindful', 'Joyful'], steps: ['Salam, doa, cek kesiapan siswa, apersepsi kontekstual, dan penyampaian tujuan pembelajaran.'] },
-              {
-                phase: `Kegiatan Inti (${intiMin} Menit)`,
-                tags: ['Memahami', 'Mengaplikasi', 'Merefleksi', 'Meaningful'],
-                steps: [
-                  `[Memahami - ${Math.round(intiMin * 0.35)} Menit]: Mengamati demonstrasi/bacaan pemantik mengenai ${topikFokus} dan berdiskusi menjawab pertanyaan pemantik.`,
-                  `[Mengaplikasi - ${Math.round(intiMin * 0.45)} Menit]: Berkelompok menyelesaikan tantangan berbasis ${params.modelPedagogis} pada LKPD dengan situasi nyata lingkungan sekitar.`,
-                  `[Merefleksi - ${Math.round(intiMin * 0.20)} Menit]: Menuliskan hal baru yang dipahami dan rencana penerapannya.`
-                ]
-              },
-              { phase: `Penutup (${penutupMin} Menit)`, tags: ['Mindful'], steps: ['Penguatan konsep inti bersama guru, umpan balik positif, dan doa penutup.'] }
-            ]
-          },
-          {
-            heading: '3. TEKNIK & INSTRUMEN ASESMEN (KOMPONEN WAJIB III)',
-            blocks: [
-              {
-                sub: 'Ringkasan Penilaian Terpadu',
-                list: [
-                  'Asesmen Awal: Pertanyaan lisan pemantik.',
-                  'Asesmen Proses: Lembar observasi kinerja kelompok (skala 1–4).',
-                  'Asesmen Akhir: Evaluasi mandiri berbasis studi kasus kontekstual.'
-                ]
-              }
-            ]
-          }
-        ]
-      };
-    }
-
-    function App() {
-      const [schoolProfile, setSchoolProfile] = useState(() => {
-        try { return JSON.parse(localStorage.getItem('asep_jamhur_school_v4')) || DEFAULT_SCHOOL_PROFILE; } catch { return DEFAULT_SCHOOL_PROFILE; }
-      });
-      const [teachers, setTeachers] = useState(() => {
-        try { return JSON.parse(localStorage.getItem('asep_jamhur_teachers_v4')) || DEFAULT_TEACHERS; } catch { return DEFAULT_TEACHERS; }
-      });
-      const [params, setParams] = useState(() => {
-        try { const s = JSON.parse(localStorage.getItem('asep_jamhur_params_v5')); if (s) return s; } catch {}
-        return {
-          kelas: 4, fase: 'B', mapelId: 'ipas', semester: 1, babId: 'ipas-4-1', topikKustom: '',
-          alokasiWaktu: '2 JP (2 x 35 menit)', pertemuanKe: 1, tanggalPelaksanaan: '21 Juli 2026 (Minggu Efektif ke-1 Jabar)',
-          jadwalAktif: DEFAULT_JADWAL_PELAJARAN.ipas, guruPengampu: '', nipGuru: '',
-          konteksLokal: DEFAULT_SCHOOL_PROFILE.konteksLokalDefault,
-          modelPedagogis: 'Problem Based Learning (PBL)',
-          dimensiProfilLulusan: ['Penalaran Kritis', 'Kolaborasi', 'Kemandirian', 'Komunikasi']
-        };
-      });
-      const [jadwalPelajaran, setJadwalPelajaran] = useState(() => {
-        try { return JSON.parse(localStorage.getItem('asep_jamhur_jadwal_v6')) || DEFAULT_JADWAL_PELAJARAN; } catch { return DEFAULT_JADWAL_PELAJARAN; }
-      });
-      const [jurnalEntries, setJurnalEntries] = useState(() => {
-        try { const s = JSON.parse(localStorage.getItem('asep_jamhur_jurnal_v1')); if (s) return s; } catch {}
-        return [
-          {
-            id: 'j1', tanggal: 'Senin, 20 Juli 2026', jamKe: '1–3 (07.30 – 09.15)', mapel: 'Bahasa Indonesia',
-            babMateri: 'Bab 1: Sudah Besar — Kalimat Transitif & Intransitif',
-            tujuanKegiatan: 'Siswa mengamati cerita pengalaman di lingkungan sekitar dan membedakan kalimat transitif & intransitif.',
-            hadir: '24/24 Siswa (Nihil)', ketercapaian: '92% Tuntas', catatanRefleksi: 'Pembelajaran berjalan menggembirakan.'
-          }
-        ];
-      });
-      const [newJurnal, setNewJurnal] = useState({
-        hadir: '24/24 Siswa (Hadir Semua)',
-        ketercapaian: '95% Tuntas (Memenuhi KKTP)',
-        catatanRefleksi: 'Siswa aktif dalam tahap Memahami, Mengaplikasi, dan Merefleksi.'
-      });
-
-      const [activeNav, setActiveNav] = useState('beranda');
-      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-      const [toastMsg, setToastMsg] = useState(null);
-      const [copied, setCopied] = useState(false);
-      const [soalTab, setSoalTab] = useState('atp');
-      const [kktpMode, setKktpMode] = useState('interval');
-      const [lkpdInteractiveMode, setLkpdInteractiveMode] = useState(false);
-      const [lkpdAnswers, setLkpdAnswers] = useState({ nama: '', tanggal: '', memahami: '', mengaplikasi: '', refleksi: '😄 Sangat Paham & Senang' });
-      const [promesSemester, setPromesSemester] = useState(1);
-      const [nonEffectiveWeeks, setNonEffectiveWeeks] = useState({ mpls: 1, sts: 1, sas: 1, libur: 2 });
-
-      useEffect(() => { try { localStorage.setItem('asep_jamhur_school_v4', JSON.stringify(schoolProfile)); } catch {} }, [schoolProfile]);
-      useEffect(() => { try { localStorage.setItem('asep_jamhur_teachers_v4', JSON.stringify(teachers)); } catch {} }, [teachers]);
-      useEffect(() => { try { localStorage.setItem('asep_jamhur_params_v5', JSON.stringify(params)); } catch {} }, [params]);
-      useEffect(() => { try { localStorage.setItem('asep_jamhur_jadwal_v6', JSON.stringify(jadwalPelajaran)); } catch {} }, [jadwalPelajaran]);
-      useEffect(() => { try { localStorage.setItem('asep_jamhur_jurnal_v1', JSON.stringify(jurnalEntries)); } catch {} }, [jurnalEntries]);
-
-      const showToast = (msg) => { setToastMsg(msg); setTimeout(() => setToastMsg(null), 3000); };
-
-      const handleKelasChange = (newKelasNum) => {
-        const kelasNum = Number(newKelasNum);
-        const newFase = kelasNum <= 2 ? 'A' : kelasNum <= 4 ? 'B' : 'C';
-        const matchedTeacher = teachers.find((t) => t.kelas === kelasNum);
-        const availableChapters = getChaptersForClass(params.mapelId, kelasNum, params.semester);
-        setParams((prev) => ({
-          ...prev, kelas: kelasNum, fase: newFase,
-          babId: availableChapters[0]?.id || prev.babId,
-          guruPengampu: matchedTeacher ? matchedTeacher.namaGuru : prev.guruPengampu,
-          nipGuru: matchedTeacher ? matchedTeacher.nip : prev.nipGuru
-        }));
-        showToast(`Disinkronkan ke Kelas ${kelasNum} (Fase ${newFase})`);
-      };
-
-      const handleMapelOrSemesterChange = (newMapelId, newSemester) => {
-        const availableChapters = getChaptersForClass(newMapelId, params.kelas, newSemester);
-        const kaldikInfo = KALDIK_JABAR[newSemester] || KALDIK_JABAR[1];
-        const jadwalTerpilih = jadwalPelajaran[newMapelId] || DEFAULT_JADWAL_PELAJARAN[newMapelId];
-        setSchoolProfile((prev) => ({ ...prev, tanggalPengesahan: kaldikInfo.tglPengesahanDefault }));
-        setParams((prev) => ({
-          ...prev, mapelId: newMapelId, semester: newSemester,
-          babId: availableChapters[0]?.id || '', jadwalAktif: jadwalTerpilih,
-          tanggalPelaksanaan: newSemester === 1 ? '21 Juli 2026 (Minggu Efektif ke-1 Jabar)' : '12 Januari 2027 (Minggu Efektif ke-1 Smt 2 Jabar)'
-        }));
-      };
-
-      const handleTeacherEdit = (kelasNum, field, value) => {
-        setTeachers(teachers.map((t) => (t.kelas === kelasNum ? { ...t, [field]: value } : t)));
-        if (params.kelas === kelasNum) {
-          setParams((prev) => ({ ...prev, [field === 'namaGuru' ? 'guruPengampu' : 'nipGuru']: value }));
+    // ========================================================================
+    // 2. STATE APLIKASI (TERSIMPAN DI LOCALSTORAGE PERANGKAT)
+    // ========================================================================
+    let state = {
+      activeNav: 'beranda',
+      mobileMenu: false,
+      soalTab: 'atp',
+      promesSmt: 1,
+      school: JSON.parse(localStorage.getItem('aj_gh_school_v1') || 'null') || { ...DEFAULT_SCHOOL },
+      teachers: JSON.parse(localStorage.getItem('aj_gh_teachers_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_TEACHERS)),
+      jadwal: JSON.parse(localStorage.getItem('aj_gh_jadwal_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_JADWAL)),
+      params: JSON.parse(localStorage.getItem('aj_gh_params_v1') || 'null') || {
+        kelas: 4, fase: 'B', mapelId: 'ipas', semester: 1, babId: 'ip4-1',
+        alokasiWaktu: '2 JP (2 x 35 menit)', pertemuanKe: 1,
+        tanggalPelaksanaan: '21 Juli 2026 (Minggu Efektif ke-1 Jabar)',
+        modelPedagogis: 'Problem Based Learning (PBL)',
+        konteksLokal: DEFAULT_SCHOOL.konteksLokalDefault
+      },
+      jurnal: JSON.parse(localStorage.getItem('aj_gh_jurnal_v1') || 'null') || [
+        {
+          id: 'j1', tanggal: 'Senin, 20 Juli 2026', jamKe: 'Senin (07.30 – 09.15 • 3 JP)',
+          mapel: 'Bahasa Indonesia', babMateri: 'Bab 1: Sudah Besar — Kalimat Transitif & Intransitif',
+          kegiatan: 'Siswa mengamati cerita pengalaman di lingkungan sekitar dan membedakan kalimat transitif & intransitif.',
+          hadir: '24/24 Siswa (Hadir Semua)', kktp: '92% Tuntas'
         }
-      };
+      ]
+    };
 
-      const handleJadwalEdit = (mapelId, field, value) => {
-        const updated = { ...(jadwalPelajaran[mapelId] || DEFAULT_JADWAL_PELAJARAN[mapelId]), [field]: value };
-        setJadwalPelajaran((prev) => ({ ...prev, [mapelId]: updated }));
-        if (params.mapelId === mapelId) setParams((prev) => ({ ...prev, jadwalAktif: updated }));
-      };
+    function saveState() {
+      try {
+        localStorage.setItem('aj_gh_school_v1', JSON.stringify(state.school));
+        localStorage.setItem('aj_gh_teachers_v1', JSON.stringify(state.teachers));
+        localStorage.setItem('aj_gh_jadwal_v1', JSON.stringify(state.jadwal));
+        localStorage.setItem('aj_gh_params_v1', JSON.stringify(state.params));
+        localStorage.setItem('aj_gh_jurnal_v1', JSON.stringify(state.jurnal));
+      } catch (e) {}
+    }
 
-      const currentSubject = CURRICULUM_DATA[params.mapelId] || CURRICULUM_DATA.ipas;
-      const currentChapters = useMemo(() => getChaptersForClass(params.mapelId, params.kelas, params.semester), [params.mapelId, params.kelas, params.semester]);
-      const currentBab = currentChapters.find((b) => b.id === params.babId) || currentChapters[0];
+    function showToast(msg) {
+      const t = document.getElementById('toast-box');
+      if (!t) return;
+      t.textContent = '✅ ' + msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2800);
+    }
 
-      const handleAddJurnalFromActive = () => {
-        const jd = jadwalPelajaran[params.mapelId] || DEFAULT_JADWAL_PELAJARAN[params.mapelId];
-        setJurnalEntries((prev) => [{
-          id: `j-${Date.now()}`,
-          tanggal: params.tanggalPelaksanaan || 'Rabu, 22 Juli 2026',
-          jamKe: `${jd.hari1} (${jd.jam1} • ${jd.jp1 || currentSubject.jpIntraMinggu} JP)`,
-          mapel: currentSubject.namaMapel,
-          babMateri: `${currentBab?.judul} — ${currentBab?.topik}`,
-          tujuanKegiatan: `Siklus Pembelajaran Mendalam (${params.modelPedagogis}) berbasis konteks lokal ${schoolProfile.namaSekolah}.`,
-          hadir: newJurnal.hadir, ketercapaian: newJurnal.ketercapaian, catatanRefleksi: newJurnal.catatanRefleksi
-        }, ...prev]);
-        showToast('Catatan Jurnal Harian ditambahkan!');
-      };
+    function getActiveData() {
+      const subj = CURRICULUM[state.params.mapelId] || CURRICULUM.ipas;
+      const listBab = (subj.bab[state.params.kelas] && subj.bab[state.params.kelas][state.params.semester]) || subj.bab[4][1];
+      const bab = listBab.find(b => b.id === state.params.babId) || listBab[0];
+      const teacher = state.teachers.find(t => t.kelas === Number(state.params.kelas)) || { namaGuru: '', nip: '' };
+      const jd = state.jadwal[state.params.mapelId] || DEFAULT_JADWAL[state.params.mapelId];
+      return { subj, listBab, bab, teacher, jd };
+    }
 
-      const handlePrint = () => {
-        window.print();
-      };
+    // ========================================================================
+    // 3. AKSI & INTERAKSI PENGGUNA
+    // ========================================================================
+    window.setNav = function(nav) {
+      state.activeNav = nav;
+      state.mobileMenu = false;
+      render();
+      window.scrollTo(0, 0);
+    };
 
-      const handleCopyText = () => {
-        const el = document.getElementById('printable-document-area');
-        if (!el) return;
-        navigator.clipboard?.writeText(el.innerText);
-        setCopied(true);
-        showToast('Teks perangkat ajar disalin!');
-        setTimeout(() => setCopied(false), 2000);
-      };
+    window.toggleMobileMenu = function(open) {
+      state.mobileMenu = open;
+      render();
+    };
 
-      const handleDownloadDoc = () => {
-        const el = document.getElementById('printable-document-area');
-        if (!el) return;
-        const htmlContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>body{font-family:'Times New Roman',serif;font-size:11pt;}table{border-collapse:collapse;width:100%;}td,th{border:1px solid #333;padding:6px;}</style></head><body>${el.innerHTML}</body></html>`;
-        const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${activeNav}_Kelas${params.kelas}_${currentSubject.namaMapel.replace(/\s+/g, '_')}.doc`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('File Word (.doc) berhasil diunduh!');
-      };
+    window.updateKelas = function(k) {
+      const kelas = Number(k);
+      const fase = kelas <= 2 ? 'A' : kelas <= 4 ? 'B' : 'C';
+      const subj = CURRICULUM[state.params.mapelId] || CURRICULUM.ipas;
+      const listBab = (subj.bab[kelas] && subj.bab[kelas][state.params.semester]) || subj.bab[4][1];
+      state.params.kelas = kelas;
+      state.params.fase = fase;
+      state.params.babId = listBab[0].id;
+      saveState();
+      render();
+      showToast(`Kelas ${kelas} (Fase ${fase}) diaktifkan`);
+    };
 
-      const navItems = [
-        { id: 'modul_ajar', num: '1.', label: 'Modul Ajar', icon: 'book' },
-        { id: 'rpp', num: '2.', label: 'RPP Deep Learning', icon: 'file' },
-        { id: 'tp_atp_soal', num: '3.', label: 'TP, ATP & 25 Soal', icon: 'list' },
-        { id: 'cp', num: '4.', label: 'Capaian Pembelajaran (CP)', icon: 'award' },
-        { id: 'kktp', num: '5.', label: 'KKTP & Rubrik', icon: 'check' },
-        { id: 'lkpd', num: '6.', label: 'LKPD Interaktif', icon: 'pen' },
-        { id: 'prota', num: '7.', label: 'Prota', icon: 'cal' },
-        { id: 'promes', num: '8.', label: 'Promes (Smt 1 & 2)', icon: 'cal' },
-        { id: 'jurnal', num: '9.', label: 'Jurnal Mengajar Harian', icon: 'check' }
-      ];
+    window.updateMapel = function(mId) {
+      const subj = CURRICULUM[mId] || CURRICULUM.ipas;
+      const listBab = (subj.bab[state.params.kelas] && subj.bab[state.params.kelas][state.params.semester]) || subj.bab[4][1];
+      state.params.mapelId = mId;
+      state.params.babId = listBab[0].id;
+      saveState();
+      render();
+    };
 
-      const DocumentActionToolbar = ({ title }) => (
-        <div className="no-print bg-white border border-slate-200 rounded-xl p-4 mb-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    window.updateSemester = function(smt) {
+      const s = Number(smt);
+      const subj = CURRICULUM[state.params.mapelId] || CURRICULUM.ipas;
+      const listBab = (subj.bab[state.params.kelas] && subj.bab[state.params.kelas][s]) || subj.bab[4][1];
+      state.params.semester = s;
+      state.params.babId = listBab[0].id;
+      state.params.tanggalPelaksanaan = s === 1 ? '21 Juli 2026 (Minggu Efektif ke-1 Jabar)' : '12 Januari 2027 (Minggu Efektif ke-1 Smt 2 Jabar)';
+      state.school.tanggalPengesahan = s === 1 ? '13 Juli 2026' : '11 Januari 2027';
+      saveState();
+      render();
+    };
+
+    window.updateParam = function(key, val) {
+      state.params[key] = val;
+      saveState();
+      render();
+    };
+
+    window.updateSchool = function(key, val) {
+      state.school[key] = val;
+      saveState();
+      const hdr = document.getElementById('header-school-name');
+      if (hdr && key === 'namaSekolah') hdr.textContent = '🏫 ' + val;
+    };
+
+    window.updateTeacher = function(kelas, field, val) {
+      const t = state.teachers.find(x => x.kelas === kelas);
+      if (t) t[field] = val;
+      saveState();
+      if (Number(state.params.kelas) === kelas) render();
+    };
+
+    window.updateJadwal = function(mId, field, val) {
+      if (!state.jadwal[mId]) state.jadwal[mId] = { ...DEFAULT_JADWAL[mId] };
+      state.jadwal[mId][field] = val;
+      saveState();
+      render();
+    };
+
+    window.addJurnal = function() {
+      const { subj, bab, jd } = getActiveData();
+      const hadir = document.getElementById('jurnal-hadir')?.value || '24/24 Siswa (Hadir Semua)';
+      const kktp = document.getElementById('jurnal-kktp')?.value || '95% Tuntas (Memenuhi KKTP)';
+      state.jurnal.unshift({
+        id: 'j-' + Date.now(),
+        tanggal: state.params.tanggalPelaksanaan,
+        jamKe: `${jd.hari1} (${jd.jam1} • ${jd.jp1} JP)`,
+        mapel: subj.namaMapel,
+        babMateri: `${bab.judul} — ${bab.topik}`,
+        kegiatan: `Siklus Pembelajaran Mendalam (${state.params.modelPedagogis}) berbasis konteks lokal ${state.school.namaSekolah}.`,
+        hadir, kktp
+      });
+      saveState();
+      render();
+      showToast('Catatan Jurnal Harian ditambahkan!');
+    };
+
+    window.deleteJurnal = function(id) {
+      state.jurnal = state.jurnal.filter(j => j.id !== id);
+      saveState();
+      render();
+    };
+
+    window.copyDocumentText = function() {
+      const el = document.getElementById('printable-document-area');
+      if (!el) return;
+      const ta = document.createElement('textarea');
+      ta.value = el.innerText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Teks perangkat ajar berhasil disalin!');
+    };
+
+    window.downloadWordDoc = function() {
+      const el = document.getElementById('printable-document-area');
+      if (!el) return;
+      const { subj } = getActiveData();
+      const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>body{font-family:'Times New Roman',serif;font-size:11pt;}table{border-collapse:collapse;width:100%;}td,th{border:1px solid #333;padding:6px;}</style></head><body>${el.innerHTML}</body></html>`;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.activeNav}_Kelas${state.params.kelas}_${subj.namaMapel.replace(/\s+/g, '_')}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Dokumen Word (.doc) berhasil diunduh!');
+    };
+
+    window.printDocument = function() {
+      window.print();
+    };
+
+    // ========================================================================
+    // 4. TEMPLATE RENDERING HTML
+    // ========================================================================
+    function renderToolbar(title) {
+      return `
+        <div class="no-print bg-white border border-slate-200 rounded-xl p-4 mb-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Siap Cetak A4</span>
-            <h2 className="text-base sm:text-lg font-bold text-slate-800 mt-1">{title}</h2>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Siap Cetak A4</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-800 mt-1">${title}</h2>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button onClick={handleCopyText} className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
-              <IconSvg name="copy" /> {copied ? 'Tersalin' : 'Salin Teks'}
-            </button>
-            <button onClick={handleDownloadDoc} className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100">
-              <IconSvg name="download" /> Unduh .DOC
-            </button>
-            <button onClick={handlePrint} className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-amber-500 text-slate-950 hover:bg-amber-400">
-              <IconSvg name="printer" /> Cetak / PDF
-            </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="copyDocumentText()" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">📋 Salin Teks</button>
+            <button onclick="downloadWordDoc()" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100">📥 Unduh .DOC</button>
+            <button onclick="printDocument()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-amber-500 text-slate-950 hover:bg-amber-400">🖨️ Cetak / PDF</button>
           </div>
         </div>
-      );
+      `;
+    }
 
-      const SignatureBlock = () => (
-        <div className="mt-10 pt-6 border-t border-slate-300 grid grid-cols-2 gap-6 text-xs sm:text-sm text-slate-800">
-          <div className="text-center">
-            <p className="mb-1">Mengetahui,</p>
-            <p className="font-semibold">Kepala {schoolProfile.namaSekolah}</p>
-            <div className="h-16 sm:h-20" />
-            <p className="font-bold underline">{schoolProfile.namaKepalaSekolah?.trim() || '................................................'}</p>
-            <p className="text-slate-600">NIP. {schoolProfile.nipKepalaSekolah?.trim() || '........................................'}</p>
+    function renderSignature() {
+      const { teacher } = getActiveData();
+      const kepsek = state.school.namaKepalaSekolah.trim() || '................................................';
+      const nipKep = state.school.nipKepalaSekolah.trim() || '........................................';
+      const guru = teacher.namaGuru.trim() || '................................................';
+      const nipGuru = teacher.nip.trim() || '........................................';
+      return `
+        <div class="mt-10 pt-6 border-t border-slate-300 grid grid-cols-2 gap-6 text-xs sm:text-sm text-slate-800">
+          <div class="text-center">
+            <p class="mb-1">Mengetahui,</p>
+            <p class="font-semibold">Kepala ${state.school.namaSekolah}</p>
+            <div class="h-16 sm:h-20"></div>
+            <p class="font-bold underline">${kepsek}</p>
+            <p class="text-slate-600">NIP. ${nipKep}</p>
           </div>
-          <div className="text-center">
-            <p className="mb-1">{schoolProfile.tempatTandaTangan}, {schoolProfile.tanggalPengesahan}</p>
-            <p className="font-semibold">Guru Kelas {params.kelas}</p>
-            <div className="h-16 sm:h-20" />
-            <p className="font-bold underline">{params.guruPengampu?.trim() || '................................................'}</p>
-            <p className="text-slate-600">NIP. {params.nipGuru?.trim() || '........................................'}</p>
+          <div class="text-center">
+            <p class="mb-1">${state.school.tempatTandaTangan}, ${state.school.tanggalPengesahan}</p>
+            <p class="font-semibold">Guru Kelas ${state.params.kelas}</p>
+            <div class="h-16 sm:h-20"></div>
+            <p class="font-bold underline">${guru}</p>
+            <p class="text-slate-600">NIP. ${nipGuru}</p>
           </div>
         </div>
-      );
+      `;
+    }
 
-      const renderStructuredDocument = (type) => {
-        const doc = generateTeachingDocument(type, params, schoolProfile);
-        return (
-          <div>
-            <DocumentActionToolbar title={doc.title} />
-            <div id="printable-document-area" className="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm text-slate-800">
-              <div className="border-b-2 border-slate-800 pb-4 mb-6 text-center">
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 mb-2">{doc.badge}</span>
-                <h1 className="text-lg sm:text-xl font-extrabold uppercase text-slate-900">{doc.title}</h1>
-                <p className="text-xs sm:text-sm font-medium text-slate-600 mt-1">{doc.subtitle}</p>
+    function renderBeranda() {
+      const { subj, listBab, teacher, jd } = getActiveData();
+      return `
+        <div class="space-y-6">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">⚙️ Parameter Pembelajaran Aktif</h2>
+                <p class="text-xs text-slate-500">Seluruh 9 dokumen perangkat ajar langsung tersusun otomatis mengikuti parameter di bawah ini.</p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 bg-slate-50 border border-slate-200 rounded-lg p-4 mb-6 text-xs sm:text-sm">
-                {doc.meta.map((item, idx) => (
-                  <div key={idx} className="flex justify-between sm:justify-start gap-2 border-b border-slate-200/70 pb-1">
-                    <span className="font-semibold text-slate-600 min-w-[135px]">{item.label}:</span>
-                    <span className="font-medium text-slate-900">{item.value}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="space-y-6">
-                {doc.sections.map((sec, sIdx) => (
-                  <div key={sIdx} className="space-y-3">
-                    <h3 className="text-sm sm:text-base font-bold bg-[#0F294A] text-white px-3.5 py-2 rounded-lg">{sec.heading}</h3>
-                    {sec.blocks && sec.blocks.map((blk, bIdx) => (
-                      <div key={bIdx} className="pl-1 sm:pl-2 space-y-1.5">
-                        <h4 className="text-xs sm:text-sm font-bold text-slate-800">{blk.sub}</h4>
-                        {blk.content && <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{blk.content}</p>}
-                        {blk.list && <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700">{blk.list.map((li, lIdx) => <li key={lIdx}>{li}</li>)}</ul>}
-                      </div>
-                    ))}
-                    {sec.timeline && (
-                      <div className="space-y-3">
-                        {sec.timeline.map((sg, tIdx) => (
-                          <div key={tIdx} className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/50">
-                            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                              <span className="font-bold text-xs sm:text-sm text-indigo-900">{sg.phase}</span>
-                              <div className="flex flex-wrap gap-1.5">{sg.tags.map((tg, i) => <span key={i} className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-100 text-amber-900">{tg}</span>)}</div>
-                            </div>
-                            <ol className="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">{sg.steps.map((st, i) => <li key={i}>{st}</li>)}</ol>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <SignatureBlock />
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#0F294A] text-amber-300">Fase ${state.params.fase} • Kelas ${state.params.kelas}</span>
             </div>
-          </div>
-        );
-      };
 
-      const renderTpAtpSoal = () => {
-        const topik = currentBab?.topik || '';
-        const questions25 = Array.from({ length: 25 }, (_, i) => {
-          const num = i + 1;
-          const isPG = num <= 15;
-          const isIsian = num > 15 && num <= 20;
-          const level = num % 3 === 0 ? 'L3 (HOTS)' : num % 2 === 0 ? 'L2 (Aplikasi)' : 'L1 (Pemahaman)';
-          if (isPG) return { no: num, tipe: 'Pilihan Ganda', level, soal: `Perhatikan peristiwa di lingkungan ${schoolProfile.namaSekolah} terkait materi "${currentBab?.judul}" (${topik}). Sikap paling tepat yang mencerminkan penerapan konsep tersebut adalah ....`, opsi: [`A. Mengamati dan menerapkan prinsip ${topik.split(',')[0]} secara bijak`, 'B. Mengabaikan lingkungan sekitar sekolah', 'C. Tidak mematuhi aturan keselamatan', 'D. Bekerja sendiri tanpa menghargai teman'], kunci: 'A' };
-          if (isIsian) return { no: num, tipe: 'Isian Singkat', level, soal: `Dalam mempelajari "${currentBab?.judul}", kegiatan mengamati langsung fenomena sekitar termasuk tahap ....`, kunci: 'Memahami / Eksplorasi' };
-          return { no: num, tipe: 'Uraian HOTS', level: 'L3 (HOTS)', soal: `Analisislah satu permasalahan nyata di ${schoolProfile.kecamatan} terkait "${currentBab?.judul}" dan jelaskan 2 langkah solusinya!`, kunci: 'Skor 4: Analisis tepat + 2 solusi logis.' };
-        });
-
-        return (
-          <div>
-            <DocumentActionToolbar title="ALUR TUJUAN PEMBELAJARAN (ATP) & 25 SOAL HOTS" />
-            <div className="no-print flex gap-2 mb-4">
-              <button onClick={() => setSoalTab('atp')} className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold ${soalTab === 'atp' ? 'bg-[#0F294A] text-white' : 'bg-white border border-slate-200'}`}>1. Analisis CP → TP & ATP</button>
-              <button onClick={() => setSoalTab('soal')} className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold ${soalTab === 'soal' ? 'bg-[#0F294A] text-white' : 'bg-white border border-slate-200'}`}>2. 25 Soal HOTS + Kunci</button>
-            </div>
-            <div id="printable-document-area" className="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm">
-              <div className="border-b-2 border-slate-800 pb-4 mb-6 text-center">
-                <h1 className="text-lg sm:text-xl font-extrabold uppercase">{soalTab === 'atp' ? 'ALUR TUJUAN PEMBELAJARAN (ATP)' : 'BANK 25 SOAL HOTS KONTEKSTUAL'}</h1>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">{schoolProfile.namaSekolah} • {currentSubject.namaMapel} Kelas {params.kelas} • {currentBab?.judul}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">🎓 Kelas & Fase Kurikulum</label>
+                <select onchange="updateKelas(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium bg-white">
+                  ${[1,2,3,4,5,6].map(k => `<option value="${k}" ${state.params.kelas === k ? 'selected' : ''}>Kelas ${k} (Fase ${k<=2?'A':k<=4?'B':'C'})</option>`).join('')}
+                </select>
               </div>
-              {soalTab === 'atp' ? (
-                <table className="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
-                  <thead><tr className="bg-[#0F294A] text-white"><th className="border p-2">Alur</th><th className="border p-2">Tujuan Pembelajaran (TP)</th><th className="border p-2">Indikator (IKTP)</th><th className="border p-2">JP</th></tr></thead>
-                  <tbody>
-                    <tr><td className="border p-2 text-center font-bold">1</td><td className="border p-2">Menjelaskan konsep dasar pada materi {currentBab?.judul} ({topik}).</td><td className="border p-2">Menyebutkan minimal 3 contoh nyata.</td><td className="border p-2 text-center">4 JP</td></tr>
-                    <tr><td className="border p-2 text-center font-bold">2</td><td className="border p-2">Menyelidiki keterkaitan materi dengan lingkungan {schoolProfile.namaSekolah}.</td><td className="border p-2">Mencatat hasil pengamatan pada LKPD.</td><td className="border p-2 text-center">6 JP</td></tr>
-                    <tr><td className="border p-2 text-center font-bold">3</td><td className="border p-2">Merancang solusi/karya sederhana berbasis {params.modelPedagogis}.</td><td className="border p-2">Mempresentasikan hasil karya kelompok.</td><td className="border p-2 text-center">6 JP</td></tr>
-                  </tbody>
-                </table>
-              ) : (
-                <div className="space-y-3 text-xs sm:text-sm">
-                  {questions25.map((q) => (
-                    <div key={q.no} className="border-b border-slate-200 pb-2.5">
-                      <p className="font-bold">No. {q.no} ({q.tipe} • {q.level})</p>
-                      <p className="text-slate-800 my-1">{q.soal}</p>
-                      {q.opsi && <ul className="pl-4 text-slate-700">{q.opsi.map((o, i) => <li key={i}>{o}</li>)}</ul>}
-                      <p className="text-emerald-700 font-semibold mt-1">Kunci: {q.kunci}</p>
-                    </div>
-                  ))}
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">⏱️ Alokasi Waktu / Pertemuan</label>
+                <select onchange="updateParam('alokasiWaktu', this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium bg-white">
+                  ${['2 JP (2 x 35 menit)', '3 JP (3 x 35 menit)', '4 JP (4 x 35 menit)', '5 JP (5 x 35 menit)'].map(w => `<option value="${w}" ${state.params.alokasiWaktu === w ? 'selected' : ''}>${w}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">📚 Mata Pelajaran & Semester</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <select onchange="updateMapel(this.value)" class="col-span-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium bg-white">
+                    ${Object.values(CURRICULUM).map(m => `<option value="${m.id}" ${state.params.mapelId === m.id ? 'selected' : ''}>${m.namaMapel}</option>`).join('')}
+                  </select>
+                  <select onchange="updateSemester(this.value)" class="rounded-xl border border-slate-300 px-2.5 py-2.5 text-sm font-medium bg-white">
+                    <option value="1" ${state.params.semester === 1 ? 'selected' : ''}>Smt 1</option>
+                    <option value="2" ${state.params.semester === 2 ? 'selected' : ''}>Smt 2</option>
+                  </select>
                 </div>
-              )}
-              <SignatureBlock />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">👤 Guru Kelas (Otomatis dari Profil Kelas ${state.params.kelas})</label>
+                <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-sm font-bold text-slate-900">
+                  ${teacher.namaGuru.trim() || '(Belum diisi — isi pada Daftar Guru Kelas di bawah)'}
+                </div>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">📖 Bab / Unit Buku Siswa Terverifikasi SIBI</label>
+                <select onchange="updateParam('babId', this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium bg-white">
+                  ${listBab.map(b => `<option value="${b.id}" ${state.params.babId === b.id ? 'selected' : ''}>${b.judul} — ${b.topik}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">📅 Tanggal Pelaksanaan (Kaldik Jawa Barat)</label>
+                <input type="text" value="${state.params.tanggalPelaksanaan}" onchange="updateParam('tanggalPelaksanaan', this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">🗓️ Jadwal Hari Pelajaran Aktif</label>
+                <div class="rounded-xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2 text-sm font-bold text-indigo-950">
+                  ${jd.hari1} (${jd.jam1} • ${jd.jp1} JP) ${jd.hari2 !== '-' ? `& ${jd.hari2} (${jd.jam2} • ${jd.jp2} JP)` : ''}
+                </div>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">🌿 Konteks Lokal & Lingkungan Siswa</label>
+                <textarea rows="2" onchange="updateParam('konteksLokal', this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white">${state.params.konteksLokal}</textarea>
+              </div>
             </div>
           </div>
-        );
-      };
 
-      const renderCp = () => (
-        <div>
-          <DocumentActionToolbar title="CAPAIAN PEMBELAJARAN (CP) — KEPKA BSKAP NO. 046/H/KR/2025" />
-          <div id="printable-document-area" className="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
-            <div className="border-b-2 border-slate-800 pb-4 text-center">
-              <h1 className="text-lg sm:text-xl font-extrabold uppercase">CAPAIAN PEMBELAJARAN (CP) FASE {params.fase}</h1>
-              <p className="text-xs sm:text-sm text-slate-600">{currentSubject.namaMapel} • Kelas {params.kelas}</p>
+          <div class="bg-gradient-to-br from-indigo-700 via-blue-700 to-blue-800 rounded-2xl p-6 text-white shadow-md space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-slate-950">✨ Pembelajaran Mendalam (Deep Learning)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Selamat Datang di Pustaka Asep Jamhur, Rekan Guru Hebat ${state.school.namaSekolah}!</h2>
+            <p class="text-xs sm:text-sm text-blue-100">Susun 9 perangkat pembelajaran SD lengkap & siap cetak sesuai Buku Edisi Revisi Terbaru SIBI Kemendikbudristek, Mulok Bahasa Sunda, Mulok KKA, serta Kaldik Jawa Barat.</p>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button onclick="setNav('modul_ajar')" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm">📘 Buat Modul Ajar</button>
+              <button onclick="setNav('lkpd')" class="px-4 py-2 rounded-xl bg-white/15 text-white font-semibold text-xs sm:text-sm border border-white/25">✏️ Susun LKPD Anak</button>
+              <button onclick="setNav('jurnal')" class="px-4 py-2 rounded-xl bg-emerald-500 text-white font-semibold text-xs sm:text-sm">📋 Jurnal Mengajar Harian</button>
             </div>
-            <p className="text-xs sm:text-sm bg-slate-50 p-4 rounded-lg border">{currentSubject.cpRingkas[params.fase]}</p>
-            <table className="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
-              <thead><tr className="bg-[#0F294A] text-white"><th className="border p-2">Bab / Unit</th><th className="border p-2">Topik Esensial</th></tr></thead>
-              <tbody>{currentChapters.map((b) => <tr key={b.id}><td className="border p-2 font-bold">{b.judul}</td><td className="border p-2">{b.topik}</td></tr>)}</tbody>
-            </table>
-            <SignatureBlock />
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-slate-900">🗓️ Jadwal Pelajaran Mingguan (Sesuai Beban JP Kurikulum Merdeka SD)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse border border-slate-200 text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-800 text-left">
+                    <th class="border p-2">Mata Pelajaran</th>
+                    <th class="border p-2 text-center">JP/Minggu</th>
+                    <th class="border p-2">Pertemuan 1</th>
+                    <th class="border p-2 text-center">JP 1</th>
+                    <th class="border p-2">Pertemuan 2</th>
+                    <th class="border p-2 text-center">JP 2</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${Object.values(CURRICULUM).map(m => {
+                    const j = state.jadwal[m.id] || DEFAULT_JADWAL[m.id];
+                    const tot = Number(j.jp1 || 0) + Number(j.jp2 || 0);
+                    return `
+                      <tr class="${state.params.mapelId === m.id ? 'bg-amber-50/70' : ''}">
+                        <td class="border p-2 font-bold">${m.namaMapel}</td>
+                        <td class="border p-2 text-center font-bold text-emerald-700">${tot}/${m.jpIntraMinggu} JP</td>
+                        <td class="border p-1.5"><input type="text" value="${j.hari1} (${j.jam1})" onchange="updateJadwal('${m.id}', 'jam1', this.value)" class="w-full border rounded px-2 py-1 text-xs" /></td>
+                        <td class="border p-1.5 text-center"><input type="number" value="${j.jp1}" onchange="updateJadwal('${m.id}', 'jp1', Number(this.value))" class="w-12 border rounded px-1 py-1 text-xs text-center font-bold" /></td>
+                        <td class="border p-1.5"><input type="text" value="${j.hari2 !== '-' ? j.hari2 + ' (' + j.jam2 + ')' : '-'}" onchange="updateJadwal('${m.id}', 'jam2', this.value)" class="w-full border rounded px-2 py-1 text-xs" /></td>
+                        <td class="border p-1.5 text-center"><input type="number" value="${j.jp2}" onchange="updateJadwal('${m.id}', 'jp2', Number(this.value))" class="w-12 border rounded px-1 py-1 text-xs text-center font-bold" /></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-slate-900">🏫 Identitas Sekolah & Data Pengesahan Tanda Tangan</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Nama Sekolah</label>
+                <input type="text" value="${state.school.namaSekolah}" oninput="updateSchool('namaSekolah', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Tempat / Kecamatan Pengesahan</label>
+                <input type="text" value="${state.school.tempatTandaTangan}" oninput="updateSchool('tempatTandaTangan', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Tanggal Pengesahan</label>
+                <input type="text" value="${state.school.tanggalPengesahan}" oninput="updateSchool('tanggalPengesahan', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Nama Kepala Sekolah</label>
+                <input type="text" placeholder="Ketik nama Kepala Sekolah..." value="${state.school.namaKepalaSekolah}" oninput="updateSchool('namaKepalaSekolah', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">NIP Kepala Sekolah</label>
+                <input type="text" placeholder="Ketik NIP Kepala Sekolah..." value="${state.school.nipKepalaSekolah}" oninput="updateSchool('nipKepalaSekolah', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Tahun Ajaran</label>
+                <input type="text" value="${state.school.tahunAjaran}" oninput="updateSchool('tahunAjaran', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-slate-900">👩‍🏫 Daftar Guru Kelas ${state.school.namaSekolah} (Kelas 1 – 6)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${state.teachers.map(t => `
+                <div onclick="updateKelas(${t.kelas})" class="cursor-pointer rounded-xl p-4 border-2 ${state.params.kelas === t.kelas ? 'border-amber-400 bg-amber-50/50' : 'border-slate-200'}">
+                  <div class="flex justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-800">Kelas ${t.kelas} • Fase ${t.fase}</span>
+                    ${state.params.kelas === t.kelas ? '<span class="text-xs font-bold text-amber-700">★ Aktif</span>' : ''}
+                  </div>
+                  <div class="space-y-2" onclick="event.stopPropagation()">
+                    <input type="text" placeholder="Ketik nama Guru Kelas ${t.kelas}..." value="${t.namaGuru}" oninput="updateTeacher(${t.kelas}, 'namaGuru', this.value)" class="w-full text-sm font-bold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+                    <input type="text" placeholder="Ketik NIP..." value="${t.nip}" oninput="updateTeacher(${t.kelas}, 'nip', this.value)" class="w-full text-xs bg-white border border-slate-200 rounded px-2.5 py-1" />
+                  </div>
+                </div>
+              `).join('')}
+            </div>
           </div>
         </div>
-      );
+      `;
+    }
 
-      const renderKktp = () => (
-        <div>
-          <DocumentActionToolbar title="KRITERIA KETERCAPAIAN TUJUAN PEMBELAJARAN (KKTP) & RUBRIK" />
-          <div id="printable-document-area" className="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
-            <div className="border-b-2 border-slate-800 pb-4 text-center">
-              <h1 className="text-lg sm:text-xl font-extrabold uppercase">KKTP & RUBRIK PENILAIAN DEEP LEARNING</h1>
-              <p className="text-xs sm:text-sm text-slate-600">{schoolProfile.namaSekolah} • {currentSubject.namaMapel} • {currentBab?.judul}</p>
+    function renderModulOrRpp(isModul) {
+      const { subj, bab, teacher, jd } = getActiveData();
+      const jpNum = parseInt(state.params.alokasiWaktu, 10) || 2;
+      const totalMin = jpNum * 35;
+      const awalMin = Math.round(totalMin * 0.15);
+      const intiMin = Math.round(totalMin * 0.70);
+      const tutupMin = totalMin - awalMin - intiMin;
+      const title = isModul ? 'MODUL AJAR PEMBELAJARAN MENDALAM (DEEP LEARNING)' : 'RENCANA PELAKSANAAN PEMBELAJARAN (RPP DEEP LEARNING)';
+      const badge = isModul ? 'Permendikdasmen No. 13 Tahun 2025' : 'Permendikdasmen RI Nomor 1 Tahun 2026';
+
+      return `
+        ${renderToolbar(title)}
+        <div id="printable-document-area" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm text-slate-800 space-y-6">
+          <div class="border-b-2 border-slate-800 pb-4 text-center">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 mb-2">${badge}</span>
+            <h1 class="text-lg sm:text-xl font-extrabold uppercase text-slate-900">${title}</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">${subj.namaMapel} • Kelas ${state.params.kelas} (Fase ${state.params.fase}) • Semester ${state.params.semester}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs sm:text-sm">
+            <div><strong>Satuan Pendidikan:</strong> ${state.school.namaSekolah}</div>
+            <div><strong>Tahun Ajaran:</strong> ${state.school.tahunAjaran} (Kaldik Jabar)</div>
+            <div><strong>Mata Pelajaran:</strong> ${subj.namaMapel}</div>
+            <div><strong>Kelas / Fase:</strong> Kelas ${state.params.kelas} / Fase ${state.params.fase}</div>
+            <div><strong>Bab / Materi Pokok:</strong> ${bab.judul}</div>
+            <div><strong>Alokasi Waktu:</strong> ${state.params.alokasiWaktu} (${totalMin} Menit)</div>
+            <div><strong>Jadwal Pelajaran:</strong> ${jd.hari1} (${jd.jam1})</div>
+            <div><strong>Tanggal Pelaksanaan:</strong> ${state.params.tanggalPelaksanaan}</div>
+            <div><strong>Model Pedagogis:</strong> ${state.params.modelPedagogis}</div>
+            <div><strong>Guru Pengampu:</strong> ${teacher.namaGuru.trim() || '................................'}</div>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm sm:text-base font-bold bg-[#0F294A] text-white px-3.5 py-2 rounded-lg">I. IDENTIFIKASI & TUJUAN PEMBELAJARAN</h3>
+            <p class="text-xs sm:text-sm leading-relaxed"><strong>Capaian Pembelajaran (Kepka BSKAP No. 046/H/KR/2025):</strong> ${subj.cp[state.params.fase]}</p>
+            <p class="text-xs sm:text-sm leading-relaxed"><strong>Konteks Lokal Siswa:</strong> ${state.params.konteksLokal}</p>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+              <li>Peserta didik mampu mengidentifikasi konsep utama pada materi <strong>${bab.topik}</strong> melalui pengamatan fenomena nyata (Memahami).</li>
+              <li>Peserta didik mampu menerapkan konsep <strong>${bab.judul}</strong> dalam diskusi kelompok berbasis ${state.params.modelPedagogis} (Mengaplikasi).</li>
+              <li>Peserta didik mampu merefleksikan manfaat pembelajaran bagi kehidupan sehari-hari di ${state.school.namaSekolah} (Merefleksi).</li>
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm sm:text-base font-bold bg-[#0F294A] text-white px-3.5 py-2 rounded-lg">II. PENGALAMAN BELAJAR (MINDFUL, MEANINGFUL, JOYFUL)</h3>
+            <div class="border border-slate-200 rounded-lg p-3.5 bg-slate-50/50 space-y-2 text-xs sm:text-sm">
+              <p class="font-bold text-indigo-900">A. Kegiatan Awal (${awalMin} Menit) — [Berkesadaran & Menggembirakan]</p>
+              <p>Salam hangat, doa bersama, teknik fokus STOP, apersepsi kontekstual terkait <em>${bab.judul}</em>, dan penyampaian tujuan belajar.</p>
             </div>
-            <table className="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
-              <thead><tr className="bg-[#0F294A] text-white"><th className="border p-2">Interval</th><th className="border p-2">Predikat</th><th className="border p-2">Tindak Lanjut</th></tr></thead>
+            <div class="border border-slate-200 rounded-lg p-3.5 bg-slate-50/50 space-y-2 text-xs sm:text-sm">
+              <p class="font-bold text-indigo-900">B. Kegiatan Inti (${intiMin} Menit) — [Memahami, Mengaplikasi, Merefleksi]</p>
+              <ol class="list-decimal pl-5 space-y-1">
+                <li><strong>Tahap Memahami:</strong> Siswa mengamati benda/ilustrasi nyata terkait ${bab.topik} dan menjawab pertanyaan pemantik HOTS.</li>
+                <li><strong>Tahap Mengaplikasi:</strong> Siswa berkelompok mengerjakan LKPD Interaktif dengan contoh nyata dari lingkungan ${state.school.namaSekolah} dan mempresentasikan hasilnya.</li>
+                <li><strong>Tahap Merefleksi:</strong> Siswa menyimpulkan pemahaman baru dan menuliskan komitmen tindakan nyata.</li>
+              </ol>
+            </div>
+            <div class="border border-slate-200 rounded-lg p-3.5 bg-slate-50/50 space-y-2 text-xs sm:text-sm">
+              <p class="font-bold text-indigo-900">C. Kegiatan Penutup (${tutupMin} Menit) — [Berkesadaran]</p>
+              <p>Penguatan konsep bersama guru, umpan balik apresiatif, doa penutup, dan salam.</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-sm sm:text-base font-bold bg-[#0F294A] text-white px-3.5 py-2 rounded-lg">III. ASESMEN PEMBELAJARAN</h3>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+              <li><strong>Asesmen Awal:</strong> Tanya jawab pemantik di awal pertemuan.</li>
+              <li><strong>Asesmen Proses (Formatif):</strong> Observasi keaktifan diskusi kelompok dan pengerjaan LKPD.</li>
+              <li><strong>Asesmen Akhir (Sumatif):</strong> Soal evaluasi kontekstual berbasis HOTS.</li>
+            </ul>
+          </div>
+
+          ${renderSignature()}
+        </div>
+      `;
+    }
+
+    function renderTpAtpSoal() {
+      const { subj, bab } = getActiveData();
+      const questions = Array.from({ length: 25 }, (_, i) => {
+        const n = i + 1;
+        if (n <= 15) return `<div class="border-b pb-2"><p class="font-bold">No. ${n} (Pilihan Ganda • ${n%3===0?'L3 HOTS':'L2 Aplikasi'})</p><p class="my-1">Perhatikan fenomena di lingkungan ${state.school.namaSekolah} terkait materi "${bab.judul}" (${bab.topik}). Sikap paling tepat yang mencerminkan penerapan konsep tersebut adalah ....</p><p class="pl-3 text-slate-700">A. Mengamati dan menerapkan konsep secara bijak &nbsp;|&nbsp; B. Mengabaikan lingkungan &nbsp;|&nbsp; C. Melanggar aturan &nbsp;|&nbsp; D. Tidak bekerja sama</p><p class="text-emerald-700 font-semibold text-xs mt-1">Kunci: A</p></div>`;
+        if (n <= 20) return `<div class="border-b pb-2"><p class="font-bold">No. ${n} (Isian Singkat)</p><p class="my-1">Kegiatan mengamati fenomena sekitar pada materi "${bab.judul}" termasuk tahap pengalaman belajar ....</p><p class="text-emerald-700 font-semibold text-xs">Kunci: Memahami / Eksplorasi</p></div>`;
+        return `<div class="border-b pb-2"><p class="font-bold">No. ${n} (Uraian HOTS)</p><p class="my-1">Analisislah satu contoh penerapan "${bab.judul}" di ${state.school.tempatTandaTangan} dan tuliskan 2 manfaatnya!</p><p class="text-emerald-700 font-semibold text-xs">Kunci: Skor 4 bila analisis tepat + 2 manfaat logis.</p></div>`;
+      }).join('');
+
+      return `
+        ${renderToolbar('ALUR TUJUAN PEMBELAJARAN (ATP) & 25 SOAL HOTS')}
+        <div class="no-print flex gap-2 mb-4">
+          <button onclick="state.soalTab='atp';render()" class="px-4 py-2 rounded-lg text-xs font-bold ${state.soalTab==='atp'?'bg-[#0F294A] text-white':'bg-white border'}">1. Analisis CP → TP & ATP</button>
+          <button onclick="state.soalTab='soal';render()" class="px-4 py-2 rounded-lg text-xs font-bold ${state.soalTab==='soal'?'bg-[#0F294A] text-white':'bg-white border'}">2. Bank 25 Soal HOTS + Kunci</button>
+        </div>
+        <div id="printable-document-area" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
+          <div class="border-b-2 border-slate-800 pb-4 text-center">
+            <h1 class="text-lg sm:text-xl font-extrabold uppercase">${state.soalTab==='atp'?'ALUR TUJUAN PEMBELAJARAN (ATP)':'BANK 25 SOAL HOTS KONTEKSTUAL'}</h1>
+            <p class="text-xs sm:text-sm text-slate-600">${state.school.namaSekolah} • ${subj.namaMapel} Kelas ${state.params.kelas} • ${bab.judul}</p>
+          </div>
+          ${state.soalTab === 'atp' ? `
+            <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
+              <thead><tr class="bg-[#0F294A] text-white"><th class="border p-2">Alur</th><th class="border p-2">Tujuan Pembelajaran (TP)</th><th class="border p-2">Indikator (IKTP)</th><th class="border p-2">JP</th></tr></thead>
               <tbody>
-                <tr><td className="border p-2 font-bold text-rose-700">0% – 40%</td><td className="border p-2">Belum Mencapai</td><td className="border p-2">Remedial seluruh bagian dengan pendampingan guru.</td></tr>
-                <tr><td className="border p-2 font-bold text-amber-700">41% – 65%</td><td className="border p-2">Belum Tuntas</td><td className="border p-2">Remedial pada indikator tertentu.</td></tr>
-                <tr className="bg-emerald-50"><td className="border p-2 font-bold text-emerald-700">66% – 85%</td><td className="border p-2">Sudah Mencapai (Tuntas)</td><td className="border p-2">Lanjut ke tujuan pembelajaran berikutnya.</td></tr>
-                <tr className="bg-indigo-50"><td className="border p-2 font-bold text-indigo-700">86% – 100%</td><td className="border p-2">Sangat Mahir</td><td className="border p-2">Pengayaan HOTS proyek konteks lokal.</td></tr>
+                <tr><td class="border p-2 text-center font-bold">1</td><td class="border p-2">Menjelaskan konsep dasar ${bab.judul} (${bab.topik}).</td><td class="border p-2">Menyebutkan minimal 3 contoh nyata.</td><td class="border p-2 text-center">4 JP</td></tr>
+                <tr><td class="border p-2 text-center font-bold">2</td><td class="border p-2">Menyelidiki keterkaitan materi dengan lingkungan ${state.school.namaSekolah}.</td><td class="border p-2">Mencatat hasil pengamatan pada LKPD.</td><td class="border p-2 text-center">6 JP</td></tr>
+                <tr><td class="border p-2 text-center font-bold">3</td><td class="border p-2">Merancang karya/solusi berbasis ${state.params.modelPedagogis}.</td><td class="border p-2">Mempresentasikan hasil kelompok.</td><td class="border p-2 text-center">6 JP</td></tr>
               </tbody>
             </table>
-            <SignatureBlock />
+          ` : `<div class="space-y-3 text-xs sm:text-sm">${questions}</div>`}
+          ${renderSignature()}
+        </div>
+      `;
+    }
+
+    function renderCp() {
+      const { subj, listBab } = getActiveData();
+      return `
+        ${renderToolbar('CAPAIAN PEMBELAJARAN (CP) — KEPKA BSKAP NO. 046/H/KR/2025')}
+        <div id="printable-document-area" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
+          <div class="border-b-2 border-slate-800 pb-4 text-center">
+            <h1 class="text-lg sm:text-xl font-extrabold uppercase">CAPAIAN PEMBELAJARAN (CP) FASE ${state.params.fase}</h1>
+            <p class="text-xs sm:text-sm text-slate-600">${subj.namaMapel} • Kelas ${state.params.kelas}</p>
+          </div>
+          <p class="text-xs sm:text-sm bg-slate-50 p-4 rounded-lg border">${subj.cp[state.params.fase]}</p>
+          <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
+            <thead><tr class="bg-[#0F294A] text-white"><th class="border p-2">Bab / Unit</th><th class="border p-2">Topik Esensial</th></tr></thead>
+            <tbody>${listBab.map(b => `<tr><td class="border p-2 font-bold">${b.judul}</td><td class="border p-2">${b.topik}</td></tr>`).join('')}</tbody>
+          </table>
+          ${renderSignature()}
+        </div>
+      `;
+    }
+
+    function renderKktp() {
+      const { subj, bab } = getActiveData();
+      return `
+        ${renderToolbar('KRITERIA KETERCAPAIAN TUJUAN PEMBELAJARAN (KKTP) & RUBRIK')}
+        <div id="printable-document-area" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
+          <div class="border-b-2 border-slate-800 pb-4 text-center">
+            <h1 class="text-lg sm:text-xl font-extrabold uppercase">KKTP & RUBRIK PENILAIAN DEEP LEARNING</h1>
+            <p class="text-xs sm:text-sm text-slate-600">${state.school.namaSekolah} • ${subj.namaMapel} • ${bab.judul}</p>
+          </div>
+          <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
+            <thead><tr class="bg-[#0F294A] text-white"><th class="border p-2">Interval</th><th class="border p-2">Predikat</th><th class="border p-2">Tindak Lanjut</th></tr></thead>
+            <tbody>
+              <tr><td class="border p-2 font-bold text-rose-700">0% – 40%</td><td class="border p-2">Belum Mencapai</td><td class="border p-2">Remedial seluruh bagian dengan pendampingan guru.</td></tr>
+              <tr><td class="border p-2 font-bold text-amber-700">41% – 65%</td><td class="border p-2">Belum Tuntas</td><td class="border p-2">Remedial pada indikator tertentu.</td></tr>
+              <tr class="bg-emerald-50"><td class="border p-2 font-bold text-emerald-700">66% – 85%</td><td class="border p-2">Sudah Mencapai (Tuntas)</td><td class="border p-2">Lanjut ke tujuan pembelajaran berikutnya.</td></tr>
+              <tr class="bg-indigo-50"><td class="border p-2 font-bold text-indigo-700">86% – 100%</td><td class="border p-2">Sangat Mahir</td><td class="border p-2">Pengayaan HOTS proyek konteks lokal.</td></tr>
+            </tbody>
+          </table>
+          ${renderSignature()}
+        </div>
+      `;
+    }
+
+    function renderLkpd() {
+      const { subj, bab } = getActiveData();
+      return `
+        ${renderToolbar('LEMBAR KERJA PESERTA DIDIK (LKPD) INTERAKTIF')}
+        <div id="printable-document-area" class="bg-white border-2 border-slate-800 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
+          <div class="bg-amber-100 border-2 border-amber-400 rounded-xl p-4 text-center">
+            <p class="text-xs font-bold uppercase text-amber-900">LEMBAR KERJA PESERTA DIDIK (LKPD)</p>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">${bab.judul}</h1>
+            <p class="text-xs text-slate-700">${subj.namaMapel} • Kelas ${state.params.kelas} • ${state.school.namaSekolah}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 border rounded-lg p-3 bg-slate-50 text-xs">
+            <div><strong>Nama Siswa:</strong> .................................</div>
+            <div><strong>Kelas / Absen:</strong> Kelas ${state.params.kelas} / .....</div>
+            <div><strong>Tanggal:</strong> ${state.params.tanggalPelaksanaan.split('(')[0]}</div>
+          </div>
+          <div class="border rounded-xl p-4 space-y-3 text-xs sm:text-sm">
+            <p class="font-bold text-blue-900">1. Tahap MEMAHAMI (Ayo Amati!)</p>
+            <p>Amati lingkungan sekitar ${state.school.namaSekolah}. Tuliskan 3 hal penting tentang <strong>${bab.topik}</strong>:</p>
+            <div class="border-b border-dashed border-slate-400 h-6"></div>
+            <div class="border-b border-dashed border-slate-400 h-6"></div>
+            <p class="font-bold text-emerald-900 pt-2">2. Tahap MENGAPLIKASI (Ayo Berkreasi!)</p>
+            <p>Diskusikan bersama kelompokmu cara menerapkan materi <strong>${bab.judul}</strong> dalam kehidupan sehari-hari:</p>
+            <div class="border-b border-dashed border-slate-400 h-6"></div>
+            <div class="border-b border-dashed border-slate-400 h-6"></div>
+            <p class="font-bold text-amber-900 pt-2">3. Tahap MEREFLEKSI: Lingkari perasaanmu hari ini: 😄 Sangat Paham &nbsp; | &nbsp; 🙂 Cukup Paham &nbsp; | &nbsp; 🤔 Perlu Bimbingan</p>
+          </div>
+          ${renderSignature()}
+        </div>
+      `;
+    }
+
+    function renderProta() {
+      const { subj } = getActiveData();
+      const s1 = (subj.bab[state.params.kelas] && subj.bab[state.params.kelas][1]) || subj.bab[4][1];
+      const s2 = (subj.bab[state.params.kelas] && subj.bab[state.params.kelas][2]) || subj.bab[4][2];
+      return `
+        ${renderToolbar('PROGRAM TAHUNAN (PROTA)')}
+        <div id="printable-document-area" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
+          <div class="border-b-2 border-slate-800 pb-4 text-center">
+            <h1 class="text-lg sm:text-xl font-extrabold uppercase">PROGRAM TAHUNAN (PROTA) TA ${state.school.tahunAjaran}</h1>
+            <p class="text-xs sm:text-sm text-slate-600">${state.school.namaSekolah} • ${subj.namaMapel} Kelas ${state.params.kelas}</p>
+          </div>
+          <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
+            <thead><tr class="bg-[#0F294A] text-white"><th class="border p-2">Smt</th><th class="border p-2">Bab / Materi Pokok</th><th class="border p-2">Topik</th><th class="border p-2">JP</th></tr></thead>
+            <tbody>
+              ${s1.map(b => `<tr><td class="border p-2 text-center">Smt 1</td><td class="border p-2 font-bold">${b.judul}</td><td class="border p-2">${b.topik}</td><td class="border p-2 text-center">${b.jp} JP</td></tr>`).join('')}
+              ${s2.map(b => `<tr><td class="border p-2 text-center">Smt 2</td><td class="border p-2 font-bold">${b.judul}</td><td class="border p-2">${b.topik}</td><td class="border p-2 text-center">${b.jp} JP</td></tr>`).join('')}
+            </tbody>
+          </table>
+          ${renderSignature()}
+        </div>
+      `;
+    }
+
+    function renderPromes() {
+      const { subj } = getActiveData();
+      const months = state.promesSmt === 1 ? ['Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'] : ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni'];
+      const chaps = (subj.bab[state.params.kelas] && subj.bab[state.params.kelas][state.promesSmt]) || subj.bab[4][1];
+      return `
+        ${renderToolbar(`PROGRAM SEMESTER (PROMES) SEMESTER ${state.promesSmt}`)}
+        <div class="no-print flex gap-2 mb-4">
+          <button onclick="state.promesSmt=1;render()" class="px-4 py-2 rounded-lg text-xs font-bold ${state.promesSmt===1?'bg-[#0F294A] text-white':'bg-white border'}">Semester 1 (Jul–Des)</button>
+          <button onclick="state.promesSmt=2;render()" class="px-4 py-2 rounded-lg text-xs font-bold ${state.promesSmt===2?'bg-[#0F294A] text-white':'bg-white border'}">Semester 2 (Jan–Jun)</button>
+        </div>
+        <div id="printable-document-area" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
+          <div class="border-b-2 border-slate-800 pb-4 text-center">
+            <h1 class="text-lg sm:text-xl font-extrabold uppercase">PROGRAM SEMESTER ${state.promesSmt} (KALDIK JAWA BARAT)</h1>
+            <p class="text-xs sm:text-sm text-slate-600">${state.school.namaSekolah} • ${subj.namaMapel} Kelas ${state.params.kelas}</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-slate-300 text-xs">
+              <thead><tr class="bg-[#0F294A] text-white"><th class="border p-2">Bab</th><th class="border p-2">JP</th>${months.map(m => `<th colspan="4" class="border p-1 text-center">${m}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${chaps.map((b, idx) => `
+                  <tr>
+                    <td class="border p-2 font-semibold">${b.judul}</td>
+                    <td class="border p-2 text-center font-bold">${b.jp}</td>
+                    ${Array.from({ length: 24 }, (_, w) => {
+                      const cls = w === 0 ? 'bg-sky-100 font-bold' : w === 10 ? 'bg-amber-200 font-bold' : w >= 20 ? 'bg-rose-100 font-bold' : (w >= idx*4+2 && w < idx*4+6) ? 'bg-emerald-500 text-white font-bold' : '';
+                      const lbl = w === 0 ? 'M' : w === 10 ? 'T' : w >= 20 ? 'S' : (w >= idx*4+2 && w < idx*4+6) ? '✓' : '';
+                      return `<td class="border p-1 text-center ${cls}">${lbl}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          ${renderSignature()}
+        </div>
+      `;
+    }
+
+    function renderJurnal() {
+      const { subj, bab } = getActiveData();
+      return `
+        ${renderToolbar('JURNAL MENGAJAR HARIAN GURU (KALDIK JAWA BARAT)')}
+        <div class="no-print bg-white border border-slate-200 rounded-xl p-4 mb-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs">Catat pertemuan aktif (<strong>${subj.namaMapel}</strong> — ${bab.judul}):</span>
+            <button onclick="addJurnal()" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">+ Catat ke Jurnal Harian</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <input id="jurnal-hadir" type="text" value="24/24 Siswa (Hadir Semua)" class="border rounded-lg px-3 py-2" placeholder="Kehadiran siswa..." />
+            <input id="jurnal-kktp" type="text" value="95% Tuntas (Memenuhi KKTP)" class="border rounded-lg px-3 py-2" placeholder="Ketercapaian KKTP..." />
           </div>
         </div>
-      );
-
-      const renderLkpd = () => (
-        <div>
-          <DocumentActionToolbar title="LEMBAR KERJA PESERTA DIDIK (LKPD) INTERAKTIF" />
-          <div id="printable-document-area" className="bg-white border-2 border-slate-800 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
-            <div className="bg-amber-100 border-2 border-amber-400 rounded-xl p-4 text-center">
-              <p className="text-xs font-bold uppercase text-amber-900">LEMBAR KERJA PESERTA DIDIK (LKPD)</p>
-              <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">{currentBab?.judul}</h1>
-              <p className="text-xs text-slate-700">{currentSubject.namaMapel} • Kelas {params.kelas} • {schoolProfile.namaSekolah}</p>
-            </div>
-            <div className="border rounded-xl p-4 space-y-3 text-xs sm:text-sm">
-              <p className="font-bold text-blue-900">1. Tahap MEMAHAMI (Ayo Amati!)</p>
-              <p>Amati lingkungan sekitar {schoolProfile.namaSekolah}. Tuliskan 3 hal penting tentang <strong>{currentBab?.topik}</strong>:</p>
-              <div className="border-b border-dashed border-slate-400 h-6" /><div className="border-b border-dashed border-slate-400 h-6" />
-              <p className="font-bold text-emerald-900 pt-2">2. Tahap MENGAPLIKASI (Ayo Berkreasi!)</p>
-              <p>Diskusikan bersama kelompokmu cara menerapkan materi <strong>{currentBab?.judul}</strong> dalam kehidupan sehari-hari:</p>
-              <div className="border-b border-dashed border-slate-400 h-6" /><div className="border-b border-dashed border-slate-400 h-6" />
-            </div>
-            <SignatureBlock />
+        <div id="printable-document-area" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
+          <div class="border-b-2 border-slate-800 pb-4 text-center">
+            <h1 class="text-lg sm:text-xl font-extrabold uppercase">JURNAL MENGAJAR HARIAN GURU KELAS ${state.params.kelas}</h1>
+            <p class="text-xs sm:text-sm text-slate-600">${state.school.namaSekolah} • Semester ${state.params.semester} • TA ${state.school.tahunAjaran}</p>
           </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-slate-300 text-xs">
+              <thead><tr class="bg-[#0F294A] text-white"><th class="border p-2">No</th><th class="border p-2">Hari/Tanggal & Jam</th><th class="border p-2">Mapel</th><th class="border p-2">Bab / Materi</th><th class="border p-2">Kegiatan & Ketercapaian</th><th class="border p-2 no-print">Aksi</th></tr></thead>
+              <tbody>
+                ${state.jurnal.map((item, i) => `
+                  <tr>
+                    <td class="border p-2 text-center font-bold">${i + 1}</td>
+                    <td class="border p-2"><strong>${item.tanggal}</strong><br/><span class="text-indigo-700">${item.jamKe}</span></td>
+                    <td class="border p-2 font-semibold">${item.mapel}</td>
+                    <td class="border p-2">${item.babMateri}</td>
+                    <td class="border p-2">${item.kegiatan}<br/><strong class="text-emerald-700">${item.hadir} • ${item.kktp}</strong></td>
+                    <td class="border p-2 text-center no-print"><button onclick="deleteJurnal('${item.id}')" class="text-rose-600 font-bold">Hapus</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          ${renderSignature()}
         </div>
-      );
+      `;
+    }
 
-      const renderProta = () => {
-        const smt1 = getChaptersForClass(params.mapelId, params.kelas, 1);
-        const smt2 = getChaptersForClass(params.mapelId, params.kelas, 2);
-        return (
-          <div>
-            <DocumentActionToolbar title="PROGRAM TAHUNAN (PROTA)" />
-            <div id="printable-document-area" className="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
-              <div className="border-b-2 border-slate-800 pb-4 text-center">
-                <h1 className="text-lg sm:text-xl font-extrabold uppercase">PROGRAM TAHUNAN (PROTA) TA {schoolProfile.tahunAjaran}</h1>
-                <p className="text-xs sm:text-sm text-slate-600">{schoolProfile.namaSekolah} • {currentSubject.namaMapel} Kelas {params.kelas}</p>
-              </div>
-              <table className="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
-                <thead><tr className="bg-[#0F294A] text-white"><th className="border p-2">Smt</th><th className="border p-2">Bab / Materi Pokok</th><th className="border p-2">Topik</th><th className="border p-2">JP</th></tr></thead>
-                <tbody>
-                  {smt1.map((b) => <tr key={b.id}><td className="border p-2 text-center">Smt 1</td><td className="border p-2 font-bold">{b.judul}</td><td className="border p-2">{b.topik}</td><td className="border p-2 text-center">{b.jp} JP</td></tr>)}
-                  {smt2.map((b) => <tr key={b.id}><td className="border p-2 text-center">Smt 2</td><td className="border p-2 font-bold">{b.judul}</td><td className="border p-2">{b.topik}</td><td className="border p-2 text-center">{b.jp} JP</td></tr>)}
-                </tbody>
-              </table>
-              <SignatureBlock />
-            </div>
-          </div>
-        );
-      };
+    // ========================================================================
+    // 5. MAIN RENDER SHELL
+    // ========================================================================
+    function render() {
+      const navItems = [
+        { id: 'modul_ajar', label: '1. Modul Ajar' },
+        { id: 'rpp', label: '2. RPP Deep Learning' },
+        { id: 'tp_atp_soal', label: '3. TP, ATP & 25 Soal' },
+        { id: 'cp', label: '4. Capaian Pembelajaran (CP)' },
+        { id: 'kktp', label: '5. KKTP & Rubrik' },
+        { id: 'lkpd', label: '6. LKPD Interaktif' },
+        { id: 'prota', label: '7. Prota' },
+        { id: 'promes', label: '8. Promes (Smt 1 & 2)' },
+        { id: 'jurnal', label: '9. Jurnal Mengajar Harian' }
+      ];
 
-      const renderPromes = () => {
-        const months = promesSemester === 1 ? ['Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'] : ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni'];
-        const chapters = getChaptersForClass(params.mapelId, params.kelas, promesSemester);
-        return (
-          <div>
-            <DocumentActionToolbar title={`PROGRAM SEMESTER (PROMES) SEMESTER ${promesSemester}`} />
-            <div className="no-print flex gap-2 mb-4">
-              {[1, 2].map((s) => <button key={s} onClick={() => setPromesSemester(s)} className={`px-4 py-2 rounded-lg text-xs font-bold ${promesSemester === s ? 'bg-[#0F294A] text-white' : 'bg-white border'}`}>Semester {s}</button>)}
-            </div>
-            <div id="printable-document-area" className="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
-              <div className="border-b-2 border-slate-800 pb-4 text-center">
-                <h1 className="text-lg sm:text-xl font-extrabold uppercase">PROGRAM SEMESTER {promesSemester} (KALDIK JAWA BARAT)</h1>
-                <p className="text-xs sm:text-sm text-slate-600">{schoolProfile.namaSekolah} • {currentSubject.namaMapel} Kelas {params.kelas}</p>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse border border-slate-300 text-xs">
-                  <thead><tr className="bg-[#0F294A] text-white"><th className="border p-2">Bab</th><th className="border p-2">JP</th>{months.map((m) => <th key={m} colSpan={4} className="border p-1 text-center">{m}</th>)}</tr></thead>
-                  <tbody>
-                    {chapters.map((b, idx) => (
-                      <tr key={b.id}>
-                        <td className="border p-2 font-semibold">{b.judul}</td>
-                        <td className="border p-2 text-center font-bold">{b.jp}</td>
-                        {Array.from({ length: 24 }, (_, w) => (
-                          <td key={w} className={`border p-1 text-center ${w === 0 ? 'bg-sky-100' : w === 10 ? 'bg-amber-200' : w >= 20 ? 'bg-rose-100' : w >= idx * 4 + 2 && w < idx * 4 + 6 ? 'bg-emerald-500 text-white font-bold' : ''}`}>
-                            {w === 0 ? 'M' : w === 10 ? 'T' : w >= 20 ? 'S' : w >= idx * 4 + 2 && w < idx * 4 + 6 ? '✓' : ''}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <SignatureBlock />
-            </div>
-          </div>
-        );
-      };
+      let contentHtml = '';
+      if (state.activeNav === 'beranda') contentHtml = renderBeranda();
+      else if (state.activeNav === 'modul_ajar') contentHtml = renderModulOrRpp(true);
+      else if (state.activeNav === 'rpp') contentHtml = renderModulOrRpp(false);
+      else if (state.activeNav === 'tp_atp_soal') contentHtml = renderTpAtpSoal();
+      else if (state.activeNav === 'cp') contentHtml = renderCp();
+      else if (state.activeNav === 'kktp') contentHtml = renderKktp();
+      else if (state.activeNav === 'lkpd') contentHtml = renderLkpd();
+      else if (state.activeNav === 'prota') contentHtml = renderProta();
+      else if (state.activeNav === 'promes') contentHtml = renderPromes();
+      else if (state.activeNav === 'jurnal') contentHtml = renderJurnal();
 
-      const renderJurnalHarian = () => (
-        <div>
-          <DocumentActionToolbar title="JURNAL MENGAJAR HARIAN GURU (KALDIK JAWA BARAT)" />
-          <div className="no-print bg-white border border-slate-200 rounded-xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs">Catat pertemuan aktif (<strong>{currentSubject.namaMapel}</strong> — {currentBab?.judul}) ke jurnal:</div>
-            <button onClick={handleAddJurnalFromActive} className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">+ Catat ke Jurnal Harian</button>
-          </div>
-          <div id="printable-document-area" className="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm space-y-5">
-            <div className="border-b-2 border-slate-800 pb-4 text-center">
-              <h1 className="text-lg sm:text-xl font-extrabold uppercase">JURNAL MENGAJAR HARIAN GURU KELAS {params.kelas}</h1>
-              <p className="text-xs sm:text-sm text-slate-600">{schoolProfile.namaSekolah} • Semester {params.semester} • TA {schoolProfile.tahunAjaran}</p>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse border border-slate-300 text-xs">
-                <thead><tr className="bg-[#0F294A] text-white"><th className="border p-2">No</th><th className="border p-2">Hari/Tanggal & Jam</th><th className="border p-2">Mapel</th><th className="border p-2">Bab / Materi</th><th className="border p-2">Kegiatan & Refleksi</th></tr></thead>
-                <tbody>
-                  {jurnalEntries.map((item, idx) => (
-                    <tr key={item.id}>
-                      <td className="border p-2 text-center font-bold">{idx + 1}</td>
-                      <td className="border p-2"><strong>{item.tanggal}</strong><br/><span className="text-indigo-700">{item.jamKe}</span></td>
-                      <td className="border p-2 font-semibold">{item.mapel}</td>
-                      <td className="border p-2">{item.babMateri}</td>
-                      <td className="border p-2">{item.tujuanKegiatan} ({item.hadir} • {item.ketercapaian})</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <SignatureBlock />
-          </div>
-        </div>
-      );
+      const activeTitle = state.activeNav === 'beranda' ? 'Beranda & Profil Sekolah' : (navItems.find(n => n.id === state.activeNav)?.label || '');
 
-      const renderBeranda = () => (
-        <div className="space-y-6">
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-              <div>
-                <h2 className="text-base sm:text-lg font-bold text-slate-900">Parameter Pembelajaran Aktif</h2>
-                <p className="text-xs text-slate-500">Seluruh 9 dokumen perangkat ajar langsung tersusun otomatis mengikuti parameter ini.</p>
-              </div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#0F294A] text-amber-300">Fase {params.fase} • Kelas {params.kelas}</span>
-            </div>
+      document.getElementById('app').innerHTML = `
+        <div class="min-h-screen flex flex-col lg:flex-row">
+          <div id="toast-box" class="hidden no-print fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm"></div>
+          ${state.mobileMenu ? '<div onclick="toggleMobileMenu(false)" class="no-print fixed inset-0 bg-slate-950/60 z-40 lg:hidden"></div>' : ''}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">🎓 Kelas & Fase Kurikulum</label>
-                <select value={params.kelas} onChange={(e) => handleKelasChange(e.target.value)} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium">
-                  {[1,2,3,4,5,6].map((k) => <option key={k} value={k}>Kelas {k} (Fase {k <= 2 ? 'A' : k <= 4 ? 'B' : 'C'})</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">⏱️ Alokasi Waktu / Pertemuan</label>
-                <select value={params.alokasiWaktu} onChange={(e) => setParams({ ...params, alokasiWaktu: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium">
-                  <option value="2 JP (2 x 35 menit)">2 JP (2 x 35 menit)</option>
-                  <option value="3 JP (3 x 35 menit)">3 JP (3 x 35 menit)</option>
-                  <option value="4 JP (4 x 35 menit)">4 JP (4 x 35 menit)</option>
-                  <option value="5 JP (5 x 35 menit)">5 JP (5 x 35 menit)</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">📚 Mata Pelajaran & Semester</label>
-                <div className="grid grid-cols-3 gap-2">
-                  <select value={params.mapelId} onChange={(e) => handleMapelOrSemesterChange(e.target.value, params.semester)} className="col-span-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium">
-                    {Object.values(CURRICULUM_DATA).map((m) => <option key={m.id} value={m.id}>{m.namaMapel}</option>)}
-                  </select>
-                  <select value={params.semester} onChange={(e) => handleMapelOrSemesterChange(params.mapelId, Number(e.target.value))} className="rounded-xl border border-slate-300 px-2.5 py-2.5 text-sm font-medium">
-                    <option value={1}>Smt 1</option>
-                    <option value={2}>Smt 2</option>
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">👤 Guru Kelas (Otomatis dari Profil Kelas {params.kelas})</label>
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-sm font-bold text-slate-900">
-                  {params.guruPengampu?.trim() || '(Belum diisi — isi pada Daftar Guru Kelas di bawah)'}
-                </div>
-              </div>
-              <div className="md:col-span-2">
-                <label className="block text-xs font-bold text-slate-700 mb-1">📖 Bab / Unit Buku Siswa Terverifikasi SIBI</label>
-                <select value={params.babId} onChange={(e) => setParams({ ...params, babId: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium">
-                  {currentChapters.map((bab) => <option key={bab.id} value={bab.id}>{bab.judul} — {bab.topik}</option>)}
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-gradient-to-br from-indigo-700 via-blue-700 to-blue-800 rounded-2xl p-6 text-white shadow-md space-y-3">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-slate-950">Pembelajaran Mendalam (Deep Learning)</span>
-            <h2 className="text-xl sm:text-2xl font-extrabold">Selamat Datang di Pustaka Asep Jamhur, Rekan Guru Hebat {schoolProfile.namaSekolah}!</h2>
-            <p className="text-xs sm:text-sm text-blue-100">Susun 9 perangkat pembelajaran SD lengkap & siap cetak sesuai Buku Edisi Revisi Terbaru SIBI Kemendikbudristek, Mulok Bahasa Sunda, Mulok KKA, serta Kaldik Jawa Barat.</p>
-            <div className="pt-2 flex flex-wrap gap-2">
-              <button onClick={() => setActiveNav('modul_ajar')} className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm">Buat Modul Ajar</button>
-              <button onClick={() => setActiveNav('lkpd')} className="px-4 py-2 rounded-xl bg-white/15 text-white font-semibold text-xs sm:text-sm border border-white/25">Susun LKPD Anak</button>
-              <button onClick={() => setActiveNav('jurnal')} className="px-4 py-2 rounded-xl bg-emerald-500 text-white font-semibold text-xs sm:text-sm">Jurnal Mengajar Harian</button>
-            </div>
-          </div>
-
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Identitas Sekolah & Pengesahan Tanda Tangan</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">Nama Sekolah</label>
-                <input type="text" value={schoolProfile.namaSekolah} onChange={(e) => setSchoolProfile({ ...schoolProfile, namaSekolah: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3 py-2" />
-              </div>
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">Nama Kepala Sekolah</label>
-                <input type="text" placeholder="Ketik nama Kepala Sekolah..." value={schoolProfile.namaKepalaSekolah} onChange={(e) => setSchoolProfile({ ...schoolProfile, namaKepalaSekolah: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3 py-2" />
-              </div>
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">NIP Kepala Sekolah</label>
-                <input type="text" placeholder="Ketik NIP Kepala Sekolah..." value={schoolProfile.nipKepalaSekolah} onChange={(e) => setSchoolProfile({ ...schoolProfile, nipKepalaSekolah: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3 py-2" />
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Daftar Guru Kelas {schoolProfile.namaSekolah} (Kelas 1 – 6)</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {teachers.map((t) => (
-                <div key={t.id} onClick={() => handleKelasChange(t.kelas)} className={`cursor-pointer rounded-xl p-4 border-2 ${params.kelas === t.kelas ? 'border-amber-400 bg-amber-50/50' : 'border-slate-200'}`}>
-                  <div className="flex justify-between mb-2">
-                    <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-800">Kelas {t.kelas} • Fase {t.fase}</span>
-                    {params.kelas === t.kelas && <span className="text-xs font-bold text-amber-700">★ Aktif</span>}
-                  </div>
-                  <div className="space-y-2" onClick={(e) => e.stopPropagation()}>
-                    <input type="text" placeholder={`Nama Guru Kelas ${t.kelas}...`} value={t.namaGuru} onChange={(e) => handleTeacherEdit(t.kelas, 'namaGuru', e.target.value)} className="w-full text-sm font-bold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
-                    <input type="text" placeholder="NIP Guru..." value={t.nip} onChange={(e) => handleTeacherEdit(t.kelas, 'nip', e.target.value)} className="w-full text-xs bg-white border border-slate-200 rounded px-2.5 py-1" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      );
-
-      return (
-        <div className="min-h-screen flex flex-col lg:flex-row">
-          {toastMsg && (
-            <div className="no-print fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm">
-              ✅ {toastMsg}
-            </div>
-          )}
-          {mobileMenuOpen && <div onClick={() => setMobileMenuOpen(false)} className="no-print fixed inset-0 bg-slate-950/60 z-40 lg:hidden" />}
-
-          <aside className={`no-print fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-gradient-to-b from-[#0F294A] via-[#12335C] to-[#0B1E38] text-white flex flex-col justify-between transition-transform duration-300 ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
-            <div className="p-4 overflow-y-auto flex-1">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center text-slate-950 font-extrabold">
-                    <IconSvg name="book" className="w-5 h-5" />
-                  </div>
+          <aside class="no-print fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-gradient-to-b from-[#0F294A] via-[#12335C] to-[#0B1E38] text-white flex flex-col justify-between transition-transform duration-300 ${state.mobileMenu ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}">
+            <div class="p-4 overflow-y-auto flex-1">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center text-slate-950 font-extrabold text-lg">📚</div>
                   <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-extrabold text-base">Asep Jamhur</span>
-                      <span className="px-1.5 py-0.5 text-[10px] font-extrabold rounded bg-amber-400 text-slate-950">SD</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-extrabold text-base">Asep Jamhur</span>
+                      <span class="px-1.5 py-0.5 text-[10px] font-extrabold rounded bg-amber-400 text-slate-950">SD</span>
                     </div>
-                    <p className="text-[11px] text-sky-200/85">Pembelajaran Mendalam</p>
+                    <p class="text-[11px] text-sky-200/85">Pembelajaran Mendalam</p>
                   </div>
                 </div>
-                <button onClick={() => setMobileMenuOpen(false)} className="lg:hidden p-1.5 text-slate-300"><IconSvg name="x" /></button>
+                <button onclick="toggleMobileMenu(false)" class="lg:hidden p-1.5 text-slate-300 font-bold">✕</button>
               </div>
-              <div className="text-[11px] text-sky-200/75 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5 mb-4 truncate">
-                🏫 {schoolProfile.namaSekolah} • Kurikulum SIBI
+              <div id="header-school-name" class="text-[11px] text-sky-200/75 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5 mb-4 truncate">
+                🏫 ${state.school.namaSekolah} • Kurikulum SIBI
               </div>
-              <button onClick={() => { setActiveNav('beranda'); setMobileMenuOpen(false); }} className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold mb-5 ${activeNav === 'beranda' ? 'bg-[#FBBF24] text-slate-950' : 'text-slate-100 hover:bg-white/10'}`}>
-                <IconSvg name="home" /> <span>Beranda & Profil Sekolah</span>
+              <button onclick="setNav('beranda')" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold mb-5 ${state.activeNav === 'beranda' ? 'bg-[#FBBF24] text-slate-950' : 'text-slate-100 hover:bg-white/10'}">
+                <span>🏠</span> <span>Beranda & Profil Sekolah</span>
               </button>
-              <div className="px-2 mb-2 text-[10px] font-bold uppercase tracking-wider text-sky-300/75">PERANGKAT AJAR DEEP LEARNING</div>
-              <nav className="space-y-1">
-                {navItems.map((item) => (
-                  <button key={item.id} onClick={() => { setActiveNav(item.id); setMobileMenuOpen(false); }} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left ${activeNav === item.id ? 'bg-[#FBBF24] text-slate-950 font-bold' : 'text-slate-200 hover:bg-white/10'}`}>
-                    <IconSvg name={item.icon} />
-                    <span className="truncate">{item.num} {item.label}</span>
+              <div class="px-2 mb-2 text-[10px] font-bold uppercase tracking-wider text-sky-300/75">PERANGKAT AJAR DEEP LEARNING</div>
+              <nav class="space-y-1">
+                ${navItems.map(item => `
+                  <button onclick="setNav('${item.id}')" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left ${state.activeNav === item.id ? 'bg-[#FBBF24] text-slate-950 font-bold' : 'text-slate-200 hover:bg-white/10'}">
+                    <span class="truncate">${item.label}</span>
                   </button>
-                ))}
+                `).join('')}
               </nav>
             </div>
-            <div className="p-4 border-t border-white/10 text-[11px] text-sky-200/80 bg-slate-950/30">
-              <p className="italic">❤️ "Dari Asep Jamhur untuk Guru Hebat SDN Cijember & Jawa Barat"</p>
+            <div class="p-4 border-t border-white/10 text-[11px] text-sky-200/80 bg-slate-950/30">
+              <p class="italic">❤️ "Dari Asep Jamhur untuk Guru Hebat SDN Cijember & Jawa Barat"</p>
             </div>
           </aside>
 
-          <div className="flex-1 flex flex-col min-w-0">
-            <header className="no-print sticky top-0 z-30 bg-white/95 border-b border-slate-200 px-4 sm:px-6 py-3.5">
-              <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <button onClick={() => setMobileMenuOpen(true)} className="lg:hidden p-2 rounded-xl border border-slate-200"><IconSvg name="menu" /></button>
-                  <div className="min-w-0">
-                    <h1 className="text-sm sm:text-base font-extrabold text-slate-900 truncate">
-                      {activeNav === 'beranda' ? 'Beranda & Profil Sekolah' : navItems.find((n) => n.id === activeNav)?.label}
-                    </h1>
-                    <p className="text-[11px] sm:text-xs text-slate-500 truncate">Pembelajaran Mendalam (Mindful, Meaningful, Joyful) — {schoolProfile.namaSekolah}</p>
+          <div class="flex-1 flex flex-col min-w-0">
+            <header class="no-print sticky top-0 z-30 bg-white/95 border-b border-slate-200 px-4 sm:px-6 py-3.5">
+              <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <button onclick="toggleMobileMenu(true)" class="lg:hidden px-3 py-2 rounded-xl border border-slate-200 font-bold">☰</button>
+                  <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">${activeTitle}</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 truncate">Pembelajaran Mendalam (Mindful, Meaningful, Joyful) — ${state.school.namaSekolah}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="hidden sm:inline-flex px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">🏫 {schoolProfile.namaSekolah}</span>
-                  <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#0F294A] text-white">Fase {params.fase} • Kelas {params.kelas}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="hidden sm:inline-flex px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">🏫 ${state.school.namaSekolah}</span>
+                  <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#0F294A] text-white">Fase ${state.params.fase} • Kelas ${state.params.kelas}</span>
                 </div>
               </div>
             </header>
 
-            <main className="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
-              {activeNav === 'beranda' && renderBeranda()}
-              {activeNav === 'modul_ajar' && renderStructuredDocument('modul_ajar')}
-              {activeNav === 'rpp' && renderStructuredDocument('rpp')}
-              {activeNav === 'tp_atp_soal' && renderTpAtpSoal()}
-              {activeNav === 'cp' && renderCp()}
-              {activeNav === 'kktp' && renderKktp()}
-              {activeNav === 'lkpd' && renderLkpd()}
-              {activeNav === 'prota' && renderProta()}
-              {activeNav === 'promes' && renderPromes()}
-              {activeNav === 'jurnal' && renderJurnalHarian()}
+            <main class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
+              ${contentHtml}
             </main>
           </div>
         </div>
-      );
+      `;
     }
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<App />);
+    window.addEventListener('DOMContentLoaded', render);
+    render();
   </script>
 </body>
 </html>
